@@ -541,10 +541,14 @@ def globalping_cn(server, port, sni, min_ok=6):
                     sum(tcp_times) / len(tcp_times) <= 600:
                 return True
             if data.get("status") == "finished":
-                return len(tcp_times) >= min_ok and \
-                    sum(tcp_times) / max(1, len(tcp_times)) <= 600
+                avg = sum(tcp_times) / max(1, len(tcp_times))
+                print("globalping CN", server, len(tcp_times), "/10 avg",
+                      round(avg), "ms")
+                return len(tcp_times) >= min_ok and avg <= 600
+        print("globalping CN timeout-pass", server)
         return True
-    except Exception:
+    except Exception as e:
+        print("globalping CN error", server, e)
         return True
 
 
@@ -645,6 +649,8 @@ def main():
             continue
         if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 10:
             continue
+        if r["ms"] > 700:  # 测速门槛
+            continue
         per_cc[r["country"]] += 1
         panel.append(r)
         if len(panel) >= 18:
@@ -686,6 +692,7 @@ def main():
                     or r["country"] == "DE"
                     or r["server"].lower().endswith(".tidelark.cc")
                     or not r["secret"].startswith("ee")
+                    or r["ms"] > 700
                     or sni_of(r).endswith((".ru", ".su", ".by"))):
                 continue
             if passes_layers(r, min_ok):
