@@ -633,11 +633,11 @@ def main():
             continue
         if r["server"].lower().endswith(".tidelark.cc"):
             continue
-        if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 6:
+        if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 8:
             continue
         per_cc[r["country"]] += 1
         panel.append(r)
-        if len(panel) >= 12:
+        if len(panel) >= 18:
             break
     if len(panel) < 4:
         for r in alive:
@@ -647,7 +647,7 @@ def main():
                 continue
             per_cc[r["country"]] += 1
             panel.append(r)
-            if len(panel) >= 12:
+            if len(panel) >= 18:
                 break
 
     # 第四层：check-host 亚洲节点拨号，不过的换储备顶上
@@ -667,7 +667,7 @@ def main():
     if len(verified_panel) < len(panel):
         have = {r["server"].lower() for r in verified_panel}
         for r in alive:
-            if len(verified_panel) >= 12:
+            if len(verified_panel) >= 18:
                 break
             if (r["server"].lower() in have
                     or r["server"].lower() in PANEL_DENY
