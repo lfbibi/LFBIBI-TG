@@ -504,7 +504,7 @@ def check_host_asia(server, port):
         return True
 
 
-def globalping_cn(server, port, sni):
+def globalping_cn(server, port, sni, min_ok=2):
     """Globalping 大陆探针 HTTPS 拨号：5 个大陆探针至少 2 个 TCP 通才算过。
     实测能区分用户侧通/不通。API 异常时放行。"""
     try:
@@ -535,10 +535,10 @@ def globalping_cn(server, port, sni):
                 1 for r in results
                 if ((r.get("result") or {}).get("timings") or {}).get("tcp")
                 is not None)
-            if ok_count >= 2:
+            if ok_count >= min_ok:
                 return True
             if data.get("status") == "finished":
-                return ok_count >= 2
+                return ok_count >= min_ok
         return True
     except Exception:
         return True
@@ -587,7 +587,13 @@ def main():
             time.sleep(25)
             with concurrent.futures.ThreadPoolExecutor(max_workers=60) as ex:
                 third = list(ex.map(probe, alive))
-            alive = [a for a, t in zip(alive, third) if t["ok"]]
+            passed = [a for a, t in zip(alive, third) if t["ok"]]
+            failed = [a for a, t in zip(alive, third) if not t["ok"]]
+            if failed:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=60) as ex:
+                    retry = list(ex.map(probe, failed))
+                passed += [a for a, t in zip(failed, retry) if t["ok"]]
+            alive = passed
             print("confirmed thrice:", len(alive))
     print("alive:", len(alive), "/", len(results))
     print("alive by cc:", Counter(r["country"] for r in alive))
@@ -651,11 +657,11 @@ def main():
                 break
 
     # 第四层：check-host 亚洲节点拨号，不过的换储备顶上
-    def passes_layers(r):
+    def passes_layers(r, min_ok=2):
         if not check_host_asia(r["server"], r["port"]):
             print("check-host asia failed:", r["server"], r["port"])
             return False
-        if not globalping_cn(r["server"], r["port"], sni_of(r)):
+        if not globalping_cn(r["server"], r["port"], sni_of(r), min_ok):
             print("globalping CN failed:", r["server"], r["port"])
             return False
         return True
@@ -664,17 +670,21 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         flags = list(ex.map(passes_layers, panel))
     verified_panel = [r for r, ok in zip(panel, flags) if ok]
-    if len(verified_panel) < len(panel):
-        have = {r["server"].lower() for r in verified_panel}
+    have = {r["server"].lower() for r in verified_panel}
+    for min_ok in (2, 1):
+        if len(verified_panel) >= 18:
+            break
         for r in alive:
             if len(verified_panel) >= 18:
                 break
             if (r["server"].lower() in have
                     or r["server"].lower() in PANEL_DENY
+                    or r["country"] == "DE"
+                    or r["server"].lower().endswith(".tidelark.cc")
                     or not r["secret"].startswith("ee")
                     or sni_of(r).endswith((".ru", ".su", ".by"))):
                 continue
-            if passes_layers(r):
+            if passes_layers(r, min_ok):
                 verified_panel.append(r)
                 have.add(r["server"].lower())
     panel = verified_panel
