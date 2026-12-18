@@ -481,7 +481,7 @@ def check_host_asia(server, port):
         q = "&".join("node=" + n for n in nodes)
         url = "https://check-host.net/check-tcp?host=%s:%d&%s" % (ip, port, q)
         req = urllib.request.Request(url, headers={"Accept": "application/json",
-                                                   "User-Agent": UA})
+                                                   "User-Agent": UA["User-Agent"]})
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode())
         rid = data.get("request_id")
@@ -491,7 +491,7 @@ def check_host_asia(server, port):
             time.sleep(3)
             req = urllib.request.Request(
                 "https://check-host.net/check-result/" + rid,
-                headers={"Accept": "application/json", "User-Agent": UA})
+                headers={"Accept": "application/json", "User-Agent": UA["User-Agent"]})
             with urllib.request.urlopen(req, timeout=15) as resp:
                 result = json.loads(resp.read().decode())
             vals = [v for v in result.values() if v]
@@ -520,7 +520,7 @@ def globalping_cn(server, port, sni, min_ok=6):
         }).encode()
         req = urllib.request.Request(
             "https://api.globalping.io/v1/measurements", data=body,
-            headers={"Content-Type": "application/json", "User-Agent": UA})
+            headers={"Content-Type": "application/json", "User-Agent": UA["User-Agent"]})
         mid = None
         for attempt in range(3):
             try:
@@ -539,7 +539,7 @@ def globalping_cn(server, port, sni, min_ok=6):
             time.sleep(3)
             req = urllib.request.Request(
                 "https://api.globalping.io/v1/measurements/" + mid,
-                headers={"User-Agent": UA})
+                headers={"User-Agent": UA["User-Agent"]})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode())
             results = data.get("results", [])
