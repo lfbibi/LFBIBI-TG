@@ -39,13 +39,19 @@ TIMEOUT = 6
 CC_NAME = {"SG": "新加坡", "HK": "香港", "JP": "日本", "KR": "韩国",
            "TW": "台湾", "MY": "马来西亚", "TH": "泰国", "VN": "越南",
            "PH": "菲律宾", "ID": "印尼", "IN": "印度",
-           "US": "美国", "DE": "德国", "NL": "荷兰", "GB": "英国", "RU": "俄罗斯", "FI": "芬兰", "FR": "法国"}
+           "US": "美国", "DE": "德国", "NL": "荷兰", "GB": "英国", "RU": "俄罗斯", "FI": "芬兰", "FR": "法国",
+           "CA": "加拿大", "AU": "澳大利亚", "CH": "瑞士", "SE": "瑞典", "PL": "波兰",
+           "CZ": "捷克", "AT": "奥地利", "ES": "西班牙", "IT": "意大利", "TR": "土耳其", "AE": "阿联酋"}
 CC_FLAG = {"SG": "🇸🇬", "HK": "🇭🇰", "JP": "🇯🇵", "KR": "🇰🇷",
            "TW": "🇹🇼", "MY": "🇲🇾", "TH": "🇹🇭", "VN": "🇻🇳",
            "PH": "🇵🇭", "ID": "🇮🇩", "IN": "🇮🇳",
-           "US": "🇺🇸", "DE": "🇩🇪", "NL": "🇳🇱", "GB": "🇬🇧", "RU": "🇷🇺", "FI": "🇫🇮", "FR": "🇫🇷"}
+           "US": "🇺🇸", "DE": "🇩🇪", "NL": "🇳🇱", "GB": "🇬🇧", "RU": "🇷🇺", "FI": "🇫🇮", "FR": "🇫🇷",
+           "CA": "🇨🇦", "AU": "🇦🇺", "CH": "🇨🇭", "SE": "🇸🇪", "PL": "🇵🇱",
+           "CZ": "🇨🇿", "AT": "🇦🇹", "ES": "🇪🇸", "IT": "🇮🇹", "TR": "🇹🇷", "AE": "🇦🇪"}
 CC_PRIORITY = {"SG": 0, "HK": 1, "JP": 2, "KR": 3, "TW": 4, "MY": 5, "TH": 6,
-               "VN": 7, "PH": 8, "ID": 9, "IN": 10, "RU": 11, "FI": 12, "FR": 13, "US": 14, "DE": 15, "NL": 16, "GB": 17}
+               "VN": 7, "PH": 8, "ID": 9, "IN": 10, "AE": 11, "TR": 12, "FI": 13, "FR": 14, "NL": 15,
+               "GB": 16, "CH": 17, "SE": 18, "PL": 19, "CZ": 20, "AT": 21, "ES": 22, "IT": 23,
+               "US": 24, "CA": 25, "AU": 26, "RU": 27, "DE": 28}
 WANTED = set(CC_PRIORITY)
 
 
@@ -144,6 +150,24 @@ def collect_candidates():
         print("dubblebyte:", len(data))
     except Exception as e:
         print("dubblebyte failed:", e)
+
+    # 源 7-9：0xRadikal faketls/verified 大池 + zakky8 抗审查清单
+    for name, url in [
+        ("radikal-faketls", "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/faketls/tg.txt"),
+        ("radikal-verified", "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/verified/tg.txt"),
+        ("zakky-resistant", "https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt"),
+    ]:
+        try:
+            text = fetch(url).decode(errors="ignore")
+            n = 0
+            for line in text.splitlines():
+                p = parse_link(line.strip())
+                if p:
+                    add(p["server"], p["port"], p["secret"])
+                    n += 1
+            print(name + ":", n)
+        except Exception as e:
+            print(name + " failed:", e)
 
     return list(cands.values())
 
@@ -527,7 +551,7 @@ def main():
     geolocate(cands)
     pool = [c for c in cands if c.get("country") in WANTED]
     # 每国封顶，避免候选爆炸；亚洲多留
-    caps = {"SG": 80, "HK": 80, "JP": 60, "KR": 60, "TW": 40, "MY": 40, "TH": 40, "VN": 40, "PH": 30, "ID": 30, "IN": 30, "US": 50, "DE": 25, "NL": 25, "GB": 25, "RU": 60, "FI": 30, "FR": 30}
+    caps = {"SG": 120, "HK": 120, "JP": 90, "KR": 90, "TW": 60, "MY": 60, "TH": 60, "VN": 60, "PH": 45, "ID": 45, "IN": 45, "US": 80, "DE": 25, "NL": 60, "GB": 60, "RU": 60, "FI": 90, "FR": 60, "CA": 45, "AU": 45, "CH": 45, "SE": 45, "PL": 45, "CZ": 45, "AT": 45, "ES": 45, "IT": 45, "TR": 45, "AE": 45}
     by_cc = {}
     for c in pool:
         by_cc.setdefault(c["country"], []).append(c)
