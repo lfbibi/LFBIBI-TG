@@ -492,11 +492,17 @@ def main():
     alive.sort(key=lambda r: (CC_PRIORITY[r["country"]],
                                0 if r["secret"].startswith("ee") else 1,
                                0 if r["port"] == 443 else 1, r["ms"]))
+    def sni_of(r):
+        try:
+            return bytes.fromhex(r["secret"][34:]).decode(errors="ignore").lower()
+        except Exception:
+            return ""
+
     # 面板名单：用户网络只通 FakeTLS(ee)，只上 ee；ee 不足 8 个才补其它
     panel, per_cc = [], Counter()
     for r in alive:
-        # 用户实测美国/德国不通，面板排除
-        if r["country"] in ("US", "DE"):
+        # 用户实测：.ru 伪装域名被 SNI 过滤，只上非 .ru 的 ee
+        if sni_of(r).endswith((".ru", ".su", ".by")):
             continue
         if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 6:
             continue
@@ -506,7 +512,7 @@ def main():
             break
     if len(panel) < 4:
         for r in alive:
-            if r["country"] in ("US", "DE"):
+            if sni_of(r).endswith((".ru", ".su", ".by")):
                 continue
             if r in panel or per_cc[r["country"]] >= 4:
                 continue
