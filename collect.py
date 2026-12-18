@@ -521,10 +521,20 @@ def globalping_cn(server, port, sni, min_ok=6):
         req = urllib.request.Request(
             "https://api.globalping.io/v1/measurements", data=body,
             headers={"Content-Type": "application/json", "User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            mid = json.loads(resp.read().decode()).get("id")
-        if not mid:
-            return True
+        mid = None
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    payload = json.loads(resp.read().decode())
+                mid = payload.get("id")
+                if isinstance(mid, str):
+                    break
+                print("globalping CN bad resp", server, str(payload)[:200])
+            except Exception as e:
+                print("globalping CN post error", server, e)
+            time.sleep(5 + attempt * 5)
+        if not isinstance(mid, str):
+            return False
         for _ in range(14):
             time.sleep(4)
             req = urllib.request.Request(
@@ -545,11 +555,11 @@ def globalping_cn(server, port, sni, min_ok=6):
                 print("globalping CN", server, len(tcp_times), "/10 avg",
                       round(avg), "ms")
                 return len(tcp_times) >= min_ok and avg <= 600
-        print("globalping CN timeout-pass", server)
-        return True
+        print("globalping CN timeout", server)
+        return False
     except Exception as e:
         print("globalping CN error", server, e)
-        return True
+        return False
 
 
 def main():
