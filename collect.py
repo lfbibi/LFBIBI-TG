@@ -447,6 +447,39 @@ def probe(cand):
     return cand
 
 
+def check_host_asia(server, port):
+    """用 check-host.net 亚洲节点（港/新/日/越）TCP 拨号，至少一个通才算过。
+    API 异常时放行（不误杀）。"""
+    try:
+        ip = socket.gethostbyname(server)
+        nodes = ["hk1.node.check-host.net", "sg1.node.check-host.net",
+                 "jp1.node.check-host.net", "vn1.node.check-host.net"]
+        q = "&".join("node=" + n for n in nodes)
+        url = "https://check-host.net/check-tcp?host=%s:%d&%s" % (ip, port, q)
+        req = urllib.request.Request(url, headers={"Accept": "application/json",
+                                                   "User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode())
+        rid = data.get("request_id")
+        if not rid:
+            return True
+        for _ in range(6):
+            time.sleep(3)
+            req = urllib.request.Request(
+                "https://check-host.net/check-result/" + rid,
+                headers={"Accept": "application/json", "User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                result = json.loads(resp.read().decode())
+            vals = [v for v in result.values() if v]
+            if vals:
+                ok = any(isinstance(v, list) and v and isinstance(v[0], dict)
+                          and "time" in v[0] for v in vals)
+                return ok
+        return True
+    except Exception:
+        return True
+
+
 def main():
     from collections import Counter
     cands = collect_candidates()
@@ -485,16 +518,37 @@ def main():
                 confirmed.append(first)
         print("confirmed twice:", len(confirmed), "/", len(alive))
         alive = confirmed
+        # 第三层：间隔 25 秒再握手一遍，筛掉不稳定的
+        if alive:
+            time.sleep(25)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=60) as ex:
+                third = list(ex.map(probe, alive))
+            alive = [a for a, t in zip(alive, third) if t["ok"]]
+            print("confirmed thrice:", len(alive))
     print("alive:", len(alive), "/", len(results))
     print("alive by cc:", Counter(r["country"] for r in alive))
     print("fail reasons:", Counter(r["why"] for r in results if not r["ok"]).most_common(8))
 
-    alive.sort(key=lambda r: (CC_PRIORITY[r["country"]],
+    # 粘性：上一轮面板节点（用户可能已验证可用）优先保留
+    prev_servers = set()
+    try:
+        prev = json.loads(fetch(
+            "https://raw.githubusercontent.com/lfbibi/LFBIBI-TG/main/proxies.json"))
+        prev_servers = {x["server"].lower() for x in prev.get("proxies", [])}
+        print("prev panel:", len(prev_servers))
+    except Exception as e:
+        print("prev panel fetch failed:", e)
+
+    alive.sort(key=lambda r: (0 if r["server"].lower() in prev_servers else 1,
+                               CC_PRIORITY[r["country"]],
                                0 if r["secret"].startswith("ee") else 1,
                                0 if r["port"] == 443 else 1, r["ms"]))
     # 用户实测不通的节点（服务器域名）拉黑
     PANEL_DENY = {"prg.telehelp.one", "mt13.telehelp.one",
-                  "oceanaurora.heronglade.space"}
+                  "oceanaurora.heronglade.space",
+                  "209.248.31.141", "waw.telehelp.one", "top.proxynet.tech",
+                  "reedviolet.heronglade.space", "azure.kelpmoor.xyz",
+                  "mt11.telehelp.one"}
 
     def sni_of(r):
         try:
@@ -526,6 +580,28 @@ def main():
             panel.append(r)
             if len(panel) >= 12:
                 break
+
+    # 第四层：check-host 亚洲节点拨号，不过的换储备顶上
+    verified_panel = []
+    for r in panel:
+        if check_host_asia(r["server"], r["port"]):
+            verified_panel.append(r)
+        else:
+            print("check-host asia failed:", r["server"], r["port"])
+    if len(verified_panel) < len(panel):
+        have = {r["server"].lower() for r in verified_panel}
+        for r in alive:
+            if len(verified_panel) >= 12:
+                break
+            if (r["server"].lower() in have
+                    or r["server"].lower() in PANEL_DENY
+                    or not r["secret"].startswith("ee")
+                    or sni_of(r).endswith((".ru", ".su", ".by"))):
+                continue
+            if check_host_asia(r["server"], r["port"]):
+                verified_panel.append(r)
+                have.add(r["server"].lower())
+    panel = verified_panel
 
     def to_item(r, idx):
         cc = r["country"]
