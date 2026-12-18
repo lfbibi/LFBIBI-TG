@@ -480,6 +480,44 @@ def check_host_asia(server, port):
         return True
 
 
+def globalping_cn(server, port, sni):
+    """Globalping 大陆探针 HTTPS 拨号：5 个大陆探针至少 1 个 TCP 通才算过。
+    实测能区分用户侧通/不通。API 异常时放行。"""
+    try:
+        body = json.dumps({
+            "type": "http", "target": server,
+            "locations": [{"country": "CN"}], "limit": 5,
+            "measurementOptions": {
+                "protocol": "HTTPS", "port": port,
+                "request": {"method": "GET", "path": "/",
+                            "host": sni or server}},
+        }).encode()
+        req = urllib.request.Request(
+            "https://api.globalping.io/v1/measurements", data=body,
+            headers={"Content-Type": "application/json", "User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            mid = json.loads(resp.read().decode()).get("id")
+        if not mid:
+            return True
+        for _ in range(14):
+            time.sleep(4)
+            req = urllib.request.Request(
+                "https://api.globalping.io/v1/measurements/" + mid,
+                headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode())
+            results = data.get("results", [])
+            for r in results:
+                timings = (r.get("result") or {}).get("timings") or {}
+                if timings.get("tcp") is not None:
+                    return True
+            if data.get("status") == "finished":
+                return False
+        return True
+    except Exception:
+        return True
+
+
 def main():
     from collections import Counter
     cands = collect_candidates()
@@ -548,7 +586,7 @@ def main():
                   "oceanaurora.heronglade.space",
                   "209.248.31.141", "waw.telehelp.one", "top.proxynet.tech",
                   "reedviolet.heronglade.space", "azure.kelpmoor.xyz",
-                  "mt11.telehelp.one"}
+                  "mt11.telehelp.one", "sulone58.tidelark.cc"}
 
     def sni_of(r):
         try:
@@ -582,12 +620,19 @@ def main():
                 break
 
     # 第四层：check-host 亚洲节点拨号，不过的换储备顶上
-    verified_panel = []
-    for r in panel:
-        if check_host_asia(r["server"], r["port"]):
-            verified_panel.append(r)
-        else:
+    def passes_layers(r):
+        if not check_host_asia(r["server"], r["port"]):
             print("check-host asia failed:", r["server"], r["port"])
+            return False
+        if not globalping_cn(r["server"], r["port"], sni_of(r)):
+            print("globalping CN failed:", r["server"], r["port"])
+            return False
+        return True
+
+    verified_panel = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        flags = list(ex.map(passes_layers, panel))
+    verified_panel = [r for r, ok in zip(panel, flags) if ok]
     if len(verified_panel) < len(panel):
         have = {r["server"].lower() for r in verified_panel}
         for r in alive:
@@ -598,7 +643,7 @@ def main():
                     or not r["secret"].startswith("ee")
                     or sni_of(r).endswith((".ru", ".su", ".by"))):
                 continue
-            if check_host_asia(r["server"], r["port"]):
+            if passes_layers(r):
                 verified_panel.append(r)
                 have.add(r["server"].lower())
     panel = verified_panel
