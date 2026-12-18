@@ -492,6 +492,10 @@ def main():
     alive.sort(key=lambda r: (CC_PRIORITY[r["country"]],
                                0 if r["secret"].startswith("ee") else 1,
                                0 if r["port"] == 443 else 1, r["ms"]))
+    # 用户实测不通的节点（服务器域名）拉黑
+    PANEL_DENY = {"prg.telehelp.one", "mt13.telehelp.one",
+                  "oceanaurora.heronglade.space"}
+
     def sni_of(r):
         try:
             return bytes.fromhex(r["secret"][34:]).decode(errors="ignore").lower()
@@ -503,6 +507,8 @@ def main():
     for r in alive:
         # 用户实测：.ru 伪装域名被 SNI 过滤，只上非 .ru 的 ee
         if sni_of(r).endswith((".ru", ".su", ".by")):
+            continue
+        if r["server"].lower() in PANEL_DENY:
             continue
         if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 6:
             continue
