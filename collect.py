@@ -535,7 +535,7 @@ def globalping_cn(server, port, sni, min_ok=6):
             time.sleep(5 + attempt * 5)
         if not isinstance(mid, str):
             return False
-        for _ in range(10):
+        for _ in range(8):
             time.sleep(3)
             req = urllib.request.Request(
                 "https://api.globalping.io/v1/measurements/" + mid,
@@ -687,29 +687,29 @@ def main():
         return True
 
     verified_panel = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         flags = list(ex.map(passes_layers, panel))
     verified_panel = [r for r, ok in zip(panel, flags) if ok]
     have = {r["server"].lower() for r in verified_panel}
-    refill_attempts = 0
+    refill_pool = [
+        r for r in alive
+        if r["server"].lower() not in have
+        and r["server"].lower() not in PANEL_DENY
+        and r["country"] != "DE"
+        and not r["server"].lower().endswith(".tidelark.cc")
+        and r["secret"].startswith("ee") and r["ms"] <= 700
+        and not sni_of(r).endswith((".ru", ".su", ".by"))]
     for min_ok in (6, 4):
         if len(verified_panel) >= 18:
             break
-        for r in alive:
-            if len(verified_panel) >= 18:
-                break
-            if (r["server"].lower() in have
-                    or r["server"].lower() in PANEL_DENY
-                    or r["country"] == "DE"
-                    or r["server"].lower().endswith(".tidelark.cc")
-                    or not r["secret"].startswith("ee")
-                    or r["ms"] > 700
-                    or sni_of(r).endswith((".ru", ".su", ".by"))):
-                continue
-            refill_attempts += 1
-            if refill_attempts > 30:
-                break
-            if passes_layers(r, min_ok):
+        batch = refill_pool[:36]
+        refill_pool = refill_pool[36:]
+        if not batch:
+            break
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            flags = list(ex.map(lambda r: passes_layers(r, min_ok), batch))
+        for r, ok in zip(batch, flags):
+            if ok and len(verified_panel) < 18:
                 verified_panel.append(r)
                 have.add(r["server"].lower())
     if len(verified_panel) < 6:
