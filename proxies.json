@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-18T17:59:27Z",
- "count": 5,
- "candidates": 522,
- "alive": 165,
+ "generated_at": "2026-12-18T18:32:20Z",
+ "count": 4,
+ "candidates": 503,
+ "alive": 108,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "175ms",
+   "ping": "211ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "166ms",
+   "ping": "182ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -36,32 +36,20 @@
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "232ms",
+   "ping": "224ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
-   "location": "芬兰高速1",
-   "flag": "🇫🇮",
-   "country": "FI",
-   "server": "male21.mosswren.vip",
+   "location": "香港高速3",
+   "flag": "🇭🇰",
+   "country": "HK",
+   "server": "209.248.31.18",
    "port": 443,
-   "secret": "eeb8e5365580b9ad3c2ee355dfcbc245e56d616c6532312e6d6f73737772656e2e766970",
+   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "186ms",
-   "link": "tg://proxy?server=male21.mosswren.vip&port=443&secret=eeb8e5365580b9ad3c2ee355dfcbc245e56d616c6532312e6d6f73737772656e2e766970",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "芬兰高速2",
-   "flag": "🇫🇮",
-   "country": "FI",
-   "server": "lte.mishutkin.click",
-   "port": 443,
-   "secret": "ee67af30bbe3543b32fd7b6966a61417e26c74652e6d69736875746b696e2e636c69636b",
-   "status": "online",
-   "ping": "693ms",
-   "link": "tg://proxy?server=lte.mishutkin.click&port=443&secret=ee67af30bbe3543b32fd7b6966a61417e26c74652e6d69736875746b696e2e636c69636b",
+   "ping": "178ms",
+   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
