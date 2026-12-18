@@ -122,6 +122,24 @@ def collect_candidates():
     except Exception as e:
         print("0xradikal failed:", e)
 
+    # 源 5：shablin（每 4 小时）
+    try:
+        data = json.loads(fetch("https://raw.githubusercontent.com/shablin/mtproto-proxy/main/data/valid_proxy.json"))
+        for p in data:
+            add(p.get("host") or p.get("server"), p.get("port"), p.get("secret"))
+        print("shablin:", len(data))
+    except Exception as e:
+        print("shablin failed:", e)
+
+    # 源 6：dubblebyte（每 8 小时握手验证）
+    try:
+        data = json.loads(fetch("https://raw.githubusercontent.com/dubblebyte/free-mtproto-proxies/main/proxies.json"))
+        for p in data:
+            add(p.get("server"), p.get("port"), p.get("secret"))
+        print("dubblebyte:", len(data))
+    except Exception as e:
+        print("dubblebyte failed:", e)
+
     return list(cands.values())
 
 
@@ -160,24 +178,42 @@ def build_client_hello(key, domain):
     domain_b = domain.encode()
     session_id = os.urandom(32)
     key_share = os.urandom(32)
+    grease = 0x0A0A
     sni = _u16(len(domain_b) + 3) + b"\x00" + _u16(len(domain_b)) + domain_b
     extensions = b"".join([
+        _ext(grease, b"\x00"),
         _ext(0x0000, sni),
-        _ext(0x000b, b"\x01\x00"),
-        _ext(0x000a, _u16(6) + _u16(0x001d) + _u16(0x0017) + _u16(0x0018)),
-        _ext(0x0023, b""),
-        _ext(0x0016, b""),
         _ext(0x0017, b""),
-        _ext(0x000d, _u16(16) + bytes.fromhex("04030804040105030805050108060601")),
-        _ext(0x002b, b"\x04\x03\x04\x03\x03"),
-        _ext(0x002d, b"\x01\x01"),
-        _ext(0x0033, _u16(36) + _u16(0x001d) + _u16(32) + key_share),
+        _ext(0xFF01, b"\x00"),
+        _ext(0x000a, _u16(8) + _u16(grease) + _u16(0x001d) + _u16(0x0017) + _u16(0x0018)),
+        _ext(0x000b, b"\x01\x00"),
+        _ext(0x0023, b""),
         _ext(0x0010, _u16(12) + b"\x02h2\x08http/1.1"),
+        _ext(0x0005, b"\x01\x00\x00\x00\x00"),
+        _ext(0x000d, _u16(16) + bytes.fromhex("04030804040105030805050108060601")),
+        _ext(0x0012, b""),
+        _ext(0x0033, _u16(41) + _u16(grease) + _u16(1) + b"\x00"
+             + _u16(0x001d) + _u16(32) + key_share),
+        _ext(0x002d, b"\x01\x01"),
+        _ext(0x002b, b"\x06" + _u16(grease) + b"\x03\x04\x03\x03"),
+        _ext(0x001b, _u16(2) + _u16(0x0002)),
+        _ext(0x4469, _u16(3) + b"\x02h2"),
+        _ext(0x1A1A, b"\x00"),
     ])
-    ciphers = bytes.fromhex("130113021303c02bc02fc02cc030cca9cca8c013c014009c009d002f0035")
+    ciphers = _u16(grease) + bytes.fromhex("130113021303c02bc02fc02cc030cca9cca8c013c014009c009d002f0035")
     body = (b"\x03\x03" + b"\x00" * 32 + b"\x20" + session_id
             + _u16(len(ciphers)) + ciphers + b"\x01\x00"
             + _u16(len(extensions)) + extensions)
+    # Chrome 会 padding 到 512 字节左右
+    if len(body) + 9 < 512:
+        pad_len = 512 - (len(body) + 9) - 4
+        if pad_len >= 0:
+            body = body[:-2] if False else body
+            # extensions 长度字段在 body 尾部结构内，重新拼装带 padding 的版本
+            extensions_padded = extensions + _ext(0x0015, b"\x00" * pad_len)
+            body = (b"\x03\x03" + b"\x00" * 32 + b"\x20" + session_id
+                    + _u16(len(ciphers)) + ciphers + b"\x01\x00"
+                    + _u16(len(extensions_padded)) + extensions_padded)
     handshake = b"\x01" + len(body).to_bytes(3, "big") + body
     record = b"\x16\x03\x01" + _u16(len(handshake)) + handshake
     digest = bytearray(hmac_mod.new(key, record, hashlib.sha256).digest())
@@ -294,29 +330,47 @@ def probe(cand):
 
 
 def main():
+    from collections import Counter
     cands = collect_candidates()
     print("candidates:", len(cands))
     geolocate(cands)
     pool = [c for c in cands if c.get("country") in WANTED]
     # 每国封顶，避免候选爆炸；亚洲多留
-    caps = {"SG": 40, "HK": 40, "JP": 30, "KR": 30, "TW": 20, "US": 40, "DE": 15, "NL": 15, "GB": 15}
+    caps = {"SG": 80, "HK": 80, "JP": 60, "KR": 60, "TW": 40, "US": 60, "DE": 25, "NL": 25, "GB": 25}
     by_cc = {}
     for c in pool:
         by_cc.setdefault(c["country"], []).append(c)
     pool = []
     for cc, items in by_cc.items():
+        items.sort(key=lambda c: (0 if c["secret"].startswith("ee") else 1,
+                                  0 if c["port"] == 443 else 1))
         pool.extend(items[:caps.get(cc, 10)])
     print("pool:", len(pool), {cc: len(v) for cc, v in by_cc.items()})
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=60) as ex:
         results = list(ex.map(probe, pool))
+    ee_results = [r for r in results if r["secret"].startswith("ee")]
+    print("ee pool:", len(ee_results), "ee alive:", sum(1 for r in ee_results if r["ok"]),
+          "ee fail:", Counter(r["why"] for r in ee_results if not r["ok"]).most_common(5))
     alive = [r for r in results if r["ok"]]
+    # 复测一遍，只留两次都通的，延迟取平均
+    if alive:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=60) as ex:
+            second = list(ex.map(probe, alive))
+        confirmed = []
+        for first, again in zip(alive, second):
+            if again["ok"]:
+                first["ms"] = round((first["ms"] + again["ms"]) / 2)
+                confirmed.append(first)
+        print("confirmed twice:", len(confirmed), "/", len(alive))
+        alive = confirmed
     print("alive:", len(alive), "/", len(results))
-    from collections import Counter
     print("alive by cc:", Counter(r["country"] for r in alive))
     print("fail reasons:", Counter(r["why"] for r in results if not r["ok"]).most_common(8))
 
-    alive.sort(key=lambda r: (CC_PRIORITY[r["country"]], r["ms"]))
+    alive.sort(key=lambda r: (CC_PRIORITY[r["country"]],
+                               0 if r["secret"].startswith("ee") else 1,
+                               0 if r["port"] == 443 else 1, r["ms"]))
     # 面板名单：最多 12 个，每国最多 4 个
     panel, per_cc = [], Counter()
     for r in alive:
