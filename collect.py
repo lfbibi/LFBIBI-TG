@@ -422,6 +422,13 @@ def probe_obfuscated(host, port, secret_hex, padded):
 
 
 def probe(cand):
+    # 延迟单独测 TCP 建连，握手只判活（握手含等待，不代表延迟）
+    t_conn = time.time()
+    try:
+        with socket.create_connection((cand["server"], cand["port"]), timeout=TIMEOUT):
+            conn_ms = round((time.time() - t_conn) * 1000)
+    except Exception:
+        conn_ms = None
     t0 = time.time()
     try:
         secret = cand["secret"]
@@ -436,7 +443,7 @@ def probe(cand):
     cand = dict(cand)
     cand["ok"] = ok
     cand["why"] = why
-    cand["ms"] = round((time.time() - t0) * 1000)
+    cand["ms"] = conn_ms if conn_ms is not None else round((time.time() - t0) * 1000)
     return cand
 
 
