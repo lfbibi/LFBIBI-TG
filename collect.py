@@ -495,22 +495,24 @@ def check_host_asia(server, port):
             with urllib.request.urlopen(req, timeout=15) as resp:
                 result = json.loads(resp.read().decode())
             vals = [v for v in result.values() if v]
-            if vals:
-                ok = any(isinstance(v, list) and v and isinstance(v[0], dict)
-                          and "time" in v[0] for v in vals)
-                return ok
+            if len(vals) >= 2:
+                ok_count = sum(
+                    1 for v in vals
+                    if isinstance(v, list) and v and isinstance(v[0], dict)
+                    and "time" in v[0])
+                return ok_count >= 2
         return True
     except Exception:
         return True
 
 
-def globalping_cn(server, port, sni, min_ok=2):
-    """Globalping 大陆探针 HTTPS 拨号：5 个大陆探针至少 2 个 TCP 通才算过。
+def globalping_cn(server, port, sni, min_ok=6):
+    """Globalping 大陆探针 HTTPS 拨号：10 个大陆探针至少 6 个 TCP 通且平均连接<=600ms。
     实测能区分用户侧通/不通。API 异常时放行。"""
     try:
         body = json.dumps({
             "type": "http", "target": server,
-            "locations": [{"country": "CN"}], "limit": 5,
+            "locations": [{"country": "CN"}], "limit": 10,
             "measurementOptions": {
                 "protocol": "HTTPS", "port": port,
                 "request": {"method": "GET", "path": "/",
@@ -531,14 +533,16 @@ def globalping_cn(server, port, sni, min_ok=2):
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode())
             results = data.get("results", [])
-            ok_count = sum(
-                1 for r in results
-                if ((r.get("result") or {}).get("timings") or {}).get("tcp")
-                is not None)
-            if ok_count >= min_ok:
+            tcp_times = [
+                ((r.get("result") or {}).get("timings") or {}).get("tcp")
+                for r in results]
+            tcp_times = [t for t in tcp_times if t is not None]
+            if len(tcp_times) >= min_ok and \
+                    sum(tcp_times) / len(tcp_times) <= 600:
                 return True
             if data.get("status") == "finished":
-                return ok_count >= min_ok
+                return len(tcp_times) >= min_ok and \
+                    sum(tcp_times) / max(1, len(tcp_times)) <= 600
         return True
     except Exception:
         return True
@@ -639,7 +643,7 @@ def main():
             continue
         if r["server"].lower().endswith(".tidelark.cc"):
             continue
-        if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 8:
+        if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 10:
             continue
         per_cc[r["country"]] += 1
         panel.append(r)
@@ -657,7 +661,7 @@ def main():
                 break
 
     # 第四层：check-host 亚洲节点拨号，不过的换储备顶上
-    def passes_layers(r, min_ok=2):
+    def passes_layers(r, min_ok=6):
         if not check_host_asia(r["server"], r["port"]):
             print("check-host asia failed:", r["server"], r["port"])
             return False
@@ -671,7 +675,7 @@ def main():
         flags = list(ex.map(passes_layers, panel))
     verified_panel = [r for r, ok in zip(panel, flags) if ok]
     have = {r["server"].lower() for r in verified_panel}
-    for min_ok in (2, 1):
+    for min_ok in (6, 4):
         if len(verified_panel) >= 18:
             break
         for r in alive:
