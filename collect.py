@@ -535,8 +535,8 @@ def globalping_cn(server, port, sni, min_ok=6):
             time.sleep(5 + attempt * 5)
         if not isinstance(mid, str):
             return False
-        for _ in range(14):
-            time.sleep(4)
+        for _ in range(10):
+            time.sleep(3)
             req = urllib.request.Request(
                 "https://api.globalping.io/v1/measurements/" + mid,
                 headers={"User-Agent": UA})
@@ -691,6 +691,7 @@ def main():
         flags = list(ex.map(passes_layers, panel))
     verified_panel = [r for r, ok in zip(panel, flags) if ok]
     have = {r["server"].lower() for r in verified_panel}
+    refill_attempts = 0
     for min_ok in (6, 4):
         if len(verified_panel) >= 18:
             break
@@ -705,6 +706,9 @@ def main():
                     or r["ms"] > 700
                     or sni_of(r).endswith((".ru", ".su", ".by"))):
                 continue
+            refill_attempts += 1
+            if refill_attempts > 30:
+                break
             if passes_layers(r, min_ok):
                 verified_panel.append(r)
                 have.add(r["server"].lower())
