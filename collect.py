@@ -37,10 +37,15 @@ UA = {"User-Agent": "Mozilla/5.0 (lingfeng-tg-proxy collector)"}
 TIMEOUT = 6
 
 CC_NAME = {"SG": "新加坡", "HK": "香港", "JP": "日本", "KR": "韩国",
-           "TW": "台湾", "US": "美国", "DE": "德国", "NL": "荷兰", "GB": "英国"}
+           "TW": "台湾", "MY": "马来西亚", "TH": "泰国", "VN": "越南",
+           "PH": "菲律宾", "ID": "印尼", "IN": "印度",
+           "US": "美国", "DE": "德国", "NL": "荷兰", "GB": "英国"}
 CC_FLAG = {"SG": "🇸🇬", "HK": "🇭🇰", "JP": "🇯🇵", "KR": "🇰🇷",
-           "TW": "🇹🇼", "US": "🇺🇸", "DE": "🇩🇪", "NL": "🇳🇱", "GB": "🇬🇧"}
-CC_PRIORITY = {"SG": 0, "HK": 1, "JP": 2, "KR": 3, "TW": 4, "US": 5, "DE": 6, "NL": 7, "GB": 8}
+           "TW": "🇹🇼", "MY": "🇲🇾", "TH": "🇹🇭", "VN": "🇻🇳",
+           "PH": "🇵🇭", "ID": "🇮🇩", "IN": "🇮🇳",
+           "US": "🇺🇸", "DE": "🇩🇪", "NL": "🇳🇱", "GB": "🇬🇧"}
+CC_PRIORITY = {"SG": 0, "HK": 1, "JP": 2, "KR": 3, "TW": 4, "MY": 5, "TH": 6,
+               "VN": 7, "PH": 8, "ID": 9, "IN": 10, "US": 11, "DE": 12, "NL": 13, "GB": 14}
 WANTED = set(CC_PRIORITY)
 
 
@@ -145,18 +150,28 @@ def collect_candidates():
 
 def geolocate(cands):
     """给没有国家的 IP 节点补国家（ip-api 批量）。"""
-    ips = [c for c in cands if not c.get("country")
-           and re.fullmatch(r"\d+\.\d+\.\d+\.\d+", c["server"])]
+    def resolve(c):
+        try:
+            c["_ip"] = socket.gethostbyname(c["server"])
+        except Exception:
+            c["_ip"] = None
+        return c
+    need = [c for c in cands if not c.get("country")]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=50) as ex:
+        list(ex.map(resolve, need))
+    ips = [c for c in need if c.get("_ip")]
+    for c in ips:
+        c["_query"] = c["_ip"]
     for i in range(0, len(ips), 100):
         batch = ips[i:i + 100]
         try:
-            body = json.dumps([{"query": c["server"], "fields": "status,countryCode,query"}
+            body = json.dumps([{"query": c["_query"], "fields": "status,countryCode,query"}
                                for c in batch]).encode()
             req = urllib.request.Request("http://ip-api.com/batch", data=body,
                                          headers={"Content-Type": "application/json", **UA})
             with urllib.request.urlopen(req, timeout=30) as r:
                 results = json.loads(r.read())
-            by_ip = {c["server"]: c for c in batch}
+            by_ip = {c["_query"]: c for c in batch}
             for res in results:
                 if res.get("status") == "success" and res.get("query") in by_ip:
                     by_ip[res["query"]]["country"] = res.get("countryCode")
@@ -278,6 +293,91 @@ def _probe_faketls_once(host, port, key, domain, scope):
         return False, "hmac-mismatch"
 
 
+def _obfuscated_wire(secret, padded=False):
+    forbidden = {0x44414548, 0x54534F50, 0x20544547, 0x4954504F,
+                 0xDDDDDDDD, 0xEEEEEEEE, 0x02010316}
+    while True:
+        init = bytearray(os.urandom(64))
+        if init[0] != 0xEF and struct.unpack("<I", init[:4])[0] not in forbidden:
+            break
+    struct.pack_into("<I", init, 56, 0xDDDDDDDD if padded else 0xEEEEEEEE)
+    struct.pack_into("<h", init, 60, 2)
+    enc_key = hashlib.sha256(bytes(init[8:40]) + secret).digest()
+    enc_iv = bytes(init[40:56])
+    rev = bytes(init)[::-1]
+    dec_key = hashlib.sha256(rev[8:40] + secret).digest()
+    dec_iv = rev[40:56]
+    payload = bytearray(40)
+    struct.pack_into("<Q", payload, 8, int(time.time()) << 32)
+    struct.pack_into("<I", payload, 16, 20)
+    struct.pack_into("<I", payload, 20, 0xBE7E8EF1)
+    payload[24:40] = os.urandom(16)
+    if padded:
+        pad = os.urandom(16)
+        frame = struct.pack("<I", (40 + len(pad)) | 0x80000000) + bytes(payload) + pad
+    else:
+        frame = struct.pack("<I", 40) + bytes(payload)
+    enc = aes_ctr(enc_key, enc_iv, bytes(init) + frame)
+    wire = bytes(init[:56]) + enc[56:]
+    return wire, dec_key, dec_iv
+
+
+def _read_record(sock, deadline):
+    head = recv_exact(sock, 5, deadline)
+    if len(head) < 5:
+        return None, b""
+    rec_len = struct.unpack(">H", head[3:5])[0]
+    if rec_len > 20000:
+        return None, b""
+    body = recv_exact(sock, rec_len, deadline)
+    return head[0], body
+
+
+def probe_faketls_inner(host, port, secret_hex):
+    """完整 FakeTLS：ClientHello 后在 appdata 里走 obfuscated req_pq。"""
+    secret = bytes.fromhex(secret_hex)
+    key = secret[1:17]
+    domain = secret[17:].decode(errors="ignore")
+    if "." not in domain:
+        return False, "bad-domain"
+    for scope in ("handshake", "record"):
+        try:
+            record, _ = build_client_hello(key, domain, scope)
+            deadline = time.time() + TIMEOUT
+            with socket.create_connection((host, port), timeout=TIMEOUT) as sock:
+                sock.sendall(record)
+                rtype, body = _read_record(sock, deadline)
+                if rtype != 0x16 or not body or body[0] != 0x02:
+                    continue
+                # 排空服务器 CCS + 假 appdata
+                sock.settimeout(0.8)
+                try:
+                    while time.time() < deadline:
+                        t, _b = _read_record(sock, min(deadline, time.time() + 0.8))
+                        if t is None:
+                            break
+                except Exception:
+                    pass
+                wire, dec_key, dec_iv = _obfuscated_wire(key, padded=False)
+                sock.sendall(b"\x14\x03\x03\x00\x01\x01")
+                sock.sendall(b"\x17\x03\x03" + struct.pack(">H", len(wire)) + wire)
+                stream = b""
+                while time.time() < deadline and len(stream) < 28:
+                    t, b = _read_record(sock, deadline)
+                    if t is None:
+                        break
+                    if t == 0x17:
+                        stream += b
+                if len(stream) >= 28:
+                    dec = aes_ctr(dec_key, dec_iv, stream[:28])
+                    ctor = struct.unpack("<I", dec[24:28])[0]
+                    if ctor == 0x05162463:
+                        return True, "faketls-inner-" + scope
+        except Exception:
+            continue
+    return False, "faketls-inner-fail"
+
+
 # ---------- obfuscated2（dd / plain）握手 ----------
 def probe_obfuscated(host, port, secret_hex, padded):
     secret = bytes.fromhex(secret_hex[2:] if padded else secret_hex)
@@ -326,7 +426,7 @@ def probe(cand):
     try:
         secret = cand["secret"]
         if secret.startswith("ee"):
-            ok, why = probe_faketls(cand["server"], cand["port"], secret)
+            ok, why = probe_faketls_inner(cand["server"], cand["port"], secret)
         elif secret.startswith("dd"):
             ok, why = probe_obfuscated(cand["server"], cand["port"], secret, True)
         else:
@@ -347,7 +447,7 @@ def main():
     geolocate(cands)
     pool = [c for c in cands if c.get("country") in WANTED]
     # 每国封顶，避免候选爆炸；亚洲多留
-    caps = {"SG": 80, "HK": 80, "JP": 60, "KR": 60, "TW": 40, "US": 60, "DE": 25, "NL": 25, "GB": 25}
+    caps = {"SG": 80, "HK": 80, "JP": 60, "KR": 60, "TW": 40, "MY": 40, "TH": 40, "VN": 40, "PH": 30, "ID": 30, "IN": 30, "US": 50, "DE": 25, "NL": 25, "GB": 25}
     by_cc = {}
     for c in pool:
         by_cc.setdefault(c["country"], []).append(c)
