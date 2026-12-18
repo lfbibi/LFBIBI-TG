@@ -261,7 +261,7 @@ def probe_faketls(host, port, secret_hex):
     if "." not in domain:
         return False, "bad-domain"
     last_why = "unknown"
-    for scope in ("handshake", "record"):
+    for scope in ("record", "handshake"):
         ok, why = _probe_faketls_once(host, port, key, domain, scope)
         if ok:
             return True, why + "-" + scope
@@ -340,7 +340,7 @@ def probe_faketls_inner(host, port, secret_hex):
     domain = secret[17:].decode(errors="ignore")
     if "." not in domain:
         return False, "bad-domain"
-    for scope in ("handshake", "record"):
+    for scope in ("record", "handshake"):
         try:
             record, _ = build_client_hello(key, domain, scope)
             deadline = time.time() + TIMEOUT
@@ -350,10 +350,10 @@ def probe_faketls_inner(host, port, secret_hex):
                 if rtype != 0x16 or not body or body[0] != 0x02:
                     continue
                 # 排空服务器 CCS + 假 appdata
-                sock.settimeout(0.8)
+                sock.settimeout(0.35)
                 try:
                     while time.time() < deadline:
-                        t, _b = _read_record(sock, min(deadline, time.time() + 0.8))
+                        t, _b = _read_record(sock, min(deadline, time.time() + 0.35))
                         if t is None:
                             break
                 except Exception:
