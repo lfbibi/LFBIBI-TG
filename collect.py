@@ -481,7 +481,7 @@ def check_host_asia(server, port):
 
 
 def globalping_cn(server, port, sni):
-    """Globalping 大陆探针 HTTPS 拨号：5 个大陆探针至少 1 个 TCP 通才算过。
+    """Globalping 大陆探针 HTTPS 拨号：5 个大陆探针至少 2 个 TCP 通才算过。
     实测能区分用户侧通/不通。API 异常时放行。"""
     try:
         body = json.dumps({
@@ -507,12 +507,14 @@ def globalping_cn(server, port, sni):
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode())
             results = data.get("results", [])
-            for r in results:
-                timings = (r.get("result") or {}).get("timings") or {}
-                if timings.get("tcp") is not None:
-                    return True
+            ok_count = sum(
+                1 for r in results
+                if ((r.get("result") or {}).get("timings") or {}).get("tcp")
+                is not None)
+            if ok_count >= 2:
+                return True
             if data.get("status") == "finished":
-                return False
+                return ok_count >= 2
         return True
     except Exception:
         return True
@@ -587,7 +589,7 @@ def main():
                   "209.248.31.141", "waw.telehelp.one", "top.proxynet.tech",
                   "reedviolet.heronglade.space", "azure.kelpmoor.xyz",
                   "mt11.telehelp.one", "sulone58.tidelark.cc",
-                  "mt15.telehelp.one", "www.prxtg.top"}
+                  "mt15.telehelp.one", "www.prxtg.top", "neny42.tidelark.cc"}
 
     def sni_of(r):
         try:
@@ -604,6 +606,8 @@ def main():
         if r["server"].lower() in PANEL_DENY:
             continue
         if r["country"] == "DE":  # 用户实测德国整国不通
+            continue
+        if r["server"].lower().endswith(".tidelark.cc"):
             continue
         if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 6:
             continue
