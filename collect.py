@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""灵风 TG 代理清单采集器。
+
+抓多个公开 MTProto 代理源 -> 去重 -> 逐个真握手验证
+(FakeTLS 验 ServerHello HMAC / dd·plain 发 req_pq 验 resPQ)
+-> 只留握手成功的，亚洲优先 + 延迟排序，发布 proxies.json。
+
+只用标准库，GitHub Actions 直接跑。
+"""
+import concurrent.futures
+import hashlib
+import hmac as hmac_mod
+import json
+import os
+import re
+import socket
+import struct
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+# AES-CTR 需要 AES 实现：标准库没有，用 cryptography（Actions 预装）或 pycryptodome
+try:
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+    def aes_ctr(key, iv, data):
+        enc = Cipher(algorithms.AES(key), modes.CTR(iv)).encryptor()
+        return enc.update(data) + enc.finalize()
+except ImportError:
+    from Crypto.Cipher import AES
+
+    def aes_ctr(key, iv, data):
+        return AES.new(key, AES.MODE_CTR, initial_value=int.from_bytes(iv, "big"), nonce=b"").encrypt(data)
+
+UA = {"User-Agent": "Mozilla/5.0 (lingfeng-tg-proxy collector)"}
+TIMEOUT = 6
+
+CC_NAME = {"SG": "新加坡", "HK": "香港", "JP": "日本", "KR": "韩国",
+           "TW": "台湾", "US": "美国", "DE": "德国", "NL": "荷兰", "GB": "英国"}
+CC_FLAG = {"SG": "🇸🇬", "HK": "🇭🇰", "JP": "🇯🇵", "KR": "🇰🇷",
+           "TW": "🇹🇼", "US": "🇺🇸", "DE": "🇩🇪", "NL": "🇳🇱", "GB": "🇬🇧"}
+CC_PRIORITY = {"SG": 0, "HK": 1, "JP": 2, "KR": 3, "TW": 4, "US": 5, "DE": 6, "NL": 7, "GB": 8}
+WANTED = set(CC_PRIORITY)
+
+
+def fetch(url, timeout=30):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def parse_link(link):
+    m = re.search(r"(?:tg://proxy|t\.me/proxy)\?([^#\s]+)", link)
+    if not m:
+        return None
+    q = urllib.parse.parse_qs(m.group(1))
+    try:
+        return {"server": q["server"][0], "port": int(q["port"][0]),
+                "secret": q["secret"][0].lower()}
+    except (KeyError, ValueError, IndexError):
+        return None
+
+
+def collect_candidates():
+    cands = {}  # (server, port) -> dict
+
+    def add(server, port, secret, country=None):
+        if not server or not port or not secret:
+            return
+        secret = secret.lower()
+        if not re.fullmatch(r"(ee[0-9a-f]{32,}|dd[0-9a-f]{32}|[0-9a-f]{32})", secret):
+            return
+        key = (server, int(port))
+        if key not in cands:
+            cands[key] = {"server": server, "port": int(port), "secret": secret,
+                          "country": country}
+        elif country and not cands[key].get("country"):
+            cands[key]["country"] = country
+
+    # 源 1：zakky8（带国家，每 6 小时验证）
+    try:
+        data = json.loads(fetch("https://zakky8.github.io/mtproto-proxy-pro/proxies.json"))
+        for p in data.get("proxies", []):
+            add(p.get("server"), p.get("port"), p.get("secret"), p.get("country"))
+        print("zakky8:", len(data.get("proxies", [])))
+    except Exception as e:
+        print("zakky8 failed:", e)
+
+    # 源 2：tgmtproxy（每小时更新，握手验证过一批）
+    try:
+        data = json.loads(fetch("https://tgmtproxy.github.io/mtproxy/proxies.json"))
+        for p in data.get("proxies", []):
+            add(p.get("server"), p.get("port"), p.get("secret"))
+        print("tgmtproxy:", len(data.get("proxies", [])))
+    except Exception as e:
+        print("tgmtproxy failed:", e)
+
+    # 源 3：SoliSpirit verified（TDLib 实测过）
+    try:
+        text = fetch("https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt").decode(errors="ignore")
+        n = 0
+        for line in text.splitlines():
+            p = parse_link(line.strip())
+            if p:
+                add(p["server"], p["port"], p["secret"])
+                n += 1
+        print("solisprit:", n)
+    except Exception as e:
+        print("solisprit failed:", e)
+
+    # 源 4：0xRadikal top100（三轮真实请求验证）
+    try:
+        text = fetch("https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top100.txt").decode(errors="ignore")
+        n = 0
+        for line in text.splitlines():
+            p = parse_link(line.strip())
+            if p:
+                add(p["server"], p["port"], p["secret"])
+                n += 1
+        print("0xradikal:", n)
+    except Exception as e:
+        print("0xradikal failed:", e)
+
+    return list(cands.values())
+
+
+def geolocate(cands):
+    """给没有国家的 IP 节点补国家（ip-api 批量）。"""
+    ips = [c for c in cands if not c.get("country")
+           and re.fullmatch(r"\d+\.\d+\.\d+\.\d+", c["server"])]
+    for i in range(0, len(ips), 100):
+        batch = ips[i:i + 100]
+        try:
+            body = json.dumps([{"query": c["server"], "fields": "status,countryCode,query"}
+                               for c in batch]).encode()
+            req = urllib.request.Request("http://ip-api.com/batch", data=body,
+                                         headers={"Content-Type": "application/json", **UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                results = json.loads(r.read())
+            by_ip = {c["server"]: c for c in batch}
+            for res in results:
+                if res.get("status") == "success" and res.get("query") in by_ip:
+                    by_ip[res["query"]]["country"] = res.get("countryCode")
+        except Exception as e:
+            print("geo batch failed:", e)
+        time.sleep(1.5)  # ip-api 免费批量限速
+
+
+# ---------- FakeTLS 握手 ----------
+def _u16(n):
+    return struct.pack(">H", n)
+
+
+def _ext(t, data):
+    return _u16(t) + _u16(len(data)) + data
+
+
+def build_client_hello(key, domain):
+    domain_b = domain.encode()
+    session_id = os.urandom(32)
+    key_share = os.urandom(32)
+    sni = _u16(len(domain_b) + 3) + b"\x00" + _u16(len(domain_b)) + domain_b
+    extensions = b"".join([
+        _ext(0x0000, sni),
+        _ext(0x000b, b"\x01\x00"),
+        _ext(0x000a, _u16(6) + _u16(0x001d) + _u16(0x0017) + _u16(0x0018)),
+        _ext(0x0023, b""),
+        _ext(0x0016, b""),
+        _ext(0x0017, b""),
+        _ext(0x000d, _u16(16) + bytes.fromhex("04030804040105030805050108060601")),
+        _ext(0x002b, b"\x04\x03\x04\x03\x03"),
+        _ext(0x002d, b"\x01\x01"),
+        _ext(0x0033, _u16(36) + _u16(0x001d) + _u16(32) + key_share),
+        _ext(0x0010, _u16(12) + b"\x02h2\x08http/1.1"),
+    ])
+    ciphers = bytes.fromhex("130113021303c02bc02fc02cc030cca9cca8c013c014009c009d002f0035")
+    body = (b"\x03\x03" + b"\x00" * 32 + b"\x20" + session_id
+            + _u16(len(ciphers)) + ciphers + b"\x01\x00"
+            + _u16(len(extensions)) + extensions)
+    handshake = b"\x01" + len(body).to_bytes(3, "big") + body
+    record = b"\x16\x03\x01" + _u16(len(handshake)) + handshake
+    digest = bytearray(hmac_mod.new(key, record, hashlib.sha256).digest())
+    ts = int(time.time())
+    for i in range(4):
+        digest[28 + i] ^= (ts >> (8 * i)) & 0xFF
+    record = record[:11] + bytes(digest) + record[43:]
+    return record, bytes(digest)
+
+
+def recv_exact(sock, n, deadline):
+    buf = b""
+    while len(buf) < n and time.time() < deadline:
+        sock.settimeout(max(0.1, deadline - time.time()))
+        try:
+            chunk = sock.recv(n - len(buf))
+        except socket.timeout:
+            break
+        if not chunk:
+            break
+        buf += chunk
+    return buf
+
+
+def probe_faketls(host, port, secret_hex):
+    secret = bytes.fromhex(secret_hex)
+    key = secret[1:17]
+    domain = secret[17:].decode(errors="ignore")
+    if "." not in domain:
+        return False, "bad-domain"
+    record, client_random = build_client_hello(key, domain)
+    deadline = time.time() + TIMEOUT
+    with socket.create_connection((host, port), timeout=TIMEOUT) as sock:
+        sock.sendall(record)
+        head = recv_exact(sock, 5, deadline)
+        if len(head) < 5:
+            return False, "short-head"
+        rec_len = struct.unpack(">H", head[3:5])[0]
+        body = recv_exact(sock, rec_len, deadline)
+        resp = head + body
+        if len(resp) < 43 or resp[0] != 0x16 or resp[5] != 0x02:
+            return False, "not-serverhello"
+        server_random = resp[11:43]
+        zeroed = resp[:11] + b"\x00" * 32 + resp[43:]
+        for name, data in (("rec+cr", client_random + zeroed),
+                           ("hs+cr", client_random + zeroed[5:]),
+                           ("rec", zeroed), ("hs", zeroed[5:])):
+            expect = hmac_mod.new(key, data, hashlib.sha256).digest()
+            if hmac_mod.compare_digest(expect, server_random):
+                return True, "faketls-" + name
+        return False, "hmac-mismatch"
+
+
+# ---------- obfuscated2（dd / plain）握手 ----------
+def probe_obfuscated(host, port, secret_hex, padded):
+    secret = bytes.fromhex(secret_hex[2:] if padded else secret_hex)
+    if len(secret) != 16:
+        return False, "bad-secret"
+    forbidden = {0x44414548, 0x54534F50, 0x20544547, 0x4954504F,
+                 0xDDDDDDDD, 0xEEEEEEEE, 0x02010316}
+    while True:
+        init = bytearray(os.urandom(64))
+        if init[0] != 0xEF and struct.unpack("<I", init[:4])[0] not in forbidden:
+            break
+    struct.pack_into("<I", init, 56, 0xDDDDDDDD if padded else 0xEEEEEEEE)
+    struct.pack_into("<h", init, 60, 2)  # DC2
+    enc_key = hashlib.sha256(bytes(init[8:40]) + secret).digest()
+    enc_iv = bytes(init[40:56])
+    rev = bytes(init)[::-1]
+    dec_key = hashlib.sha256(rev[8:40] + secret).digest()
+    dec_iv = rev[40:56]
+
+    payload = bytearray(40)
+    struct.pack_into("<Q", payload, 8, int(time.time()) << 32)
+    struct.pack_into("<I", payload, 16, 20)
+    struct.pack_into("<I", payload, 20, 0xBE7E8EF1)  # req_pq_multi
+    payload[24:40] = os.urandom(16)
+    if padded:
+        pad = os.urandom(16)
+        frame = struct.pack("<I", (40 + len(pad)) | 0x80000000) + bytes(payload) + pad
+    else:
+        frame = struct.pack("<I", 40) + bytes(payload)
+    enc = aes_ctr(enc_key, enc_iv, bytes(init) + frame)
+    wire = bytes(init[:56]) + enc[56:]
+
+    deadline = time.time() + TIMEOUT
+    with socket.create_connection((host, port), timeout=TIMEOUT) as sock:
+        sock.sendall(wire)
+        resp = recv_exact(sock, 28, deadline)
+        if len(resp) < 28:
+            return False, "short-%d" % len(resp)
+        dec = aes_ctr(dec_key, dec_iv, resp)
+        ctor = struct.unpack("<I", dec[24:28])[0]
+        return ctor == 0x05162463, "respq" if ctor == 0x05162463 else "bad-ctor-%x" % ctor
+
+
+def probe(cand):
+    t0 = time.time()
+    try:
+        secret = cand["secret"]
+        if secret.startswith("ee"):
+            ok, why = probe_faketls(cand["server"], cand["port"], secret)
+        elif secret.startswith("dd"):
+            ok, why = probe_obfuscated(cand["server"], cand["port"], secret, True)
+        else:
+            ok, why = probe_obfuscated(cand["server"], cand["port"], secret, False)
+    except Exception as e:
+        ok, why = False, type(e).__name__
+    cand = dict(cand)
+    cand["ok"] = ok
+    cand["why"] = why
+    cand["ms"] = round((time.time() - t0) * 1000)
+    return cand
+
+
+def main():
+    cands = collect_candidates()
+    print("candidates:", len(cands))
+    geolocate(cands)
+    pool = [c for c in cands if c.get("country") in WANTED]
+    # 每国封顶，避免候选爆炸；亚洲多留
+    caps = {"SG": 40, "HK": 40, "JP": 30, "KR": 30, "TW": 20, "US": 40, "DE": 15, "NL": 15, "GB": 15}
+    by_cc = {}
+    for c in pool:
+        by_cc.setdefault(c["country"], []).append(c)
+    pool = []
+    for cc, items in by_cc.items():
+        pool.extend(items[:caps.get(cc, 10)])
+    print("pool:", len(pool), {cc: len(v) for cc, v in by_cc.items()})
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=60) as ex:
+        results = list(ex.map(probe, pool))
+    alive = [r for r in results if r["ok"]]
+    print("alive:", len(alive), "/", len(results))
+    from collections import Counter
+    print("alive by cc:", Counter(r["country"] for r in alive))
+    print("fail reasons:", Counter(r["why"] for r in results if not r["ok"]).most_common(8))
+
+    alive.sort(key=lambda r: (CC_PRIORITY[r["country"]], r["ms"]))
+    # 面板名单：最多 12 个，每国最多 4 个
+    panel, per_cc = [], Counter()
+    for r in alive:
+        if per_cc[r["country"]] >= 4:
+            continue
+        per_cc[r["country"]] += 1
+        panel.append(r)
+        if len(panel) >= 12:
+            break
+
+    def to_item(r, idx):
+        cc = r["country"]
+        return {
+            "location": "%s高速%d" % (CC_NAME[cc], idx),
+            "flag": CC_FLAG[cc],
+            "country": cc,
+            "server": r["server"],
+            "port": r["port"],
+            "secret": r["secret"],
+            "status": "online" if r["ms"] <= 700 else "slow",
+            "ping": "%dms" % r["ms"],
+            "link": "tg://proxy?server=%s&port=%d&secret=%s" % (r["server"], r["port"], r["secret"]),
+            "verified": r["why"],
+        }
+
+    counters = Counter()
+    items = []
+    for r in panel:
+        counters[r["country"]] += 1
+        items.append(to_item(r, counters[r["country"]]))
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = {"generated_at": now, "count": len(items),
+           "candidates": len(pool), "alive": len(alive), "proxies": items}
+    with open("proxies.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    # 全部握手成功的也留一份
+    counters = Counter()
+    all_items = []
+    for r in alive:
+        counters[r["country"]] += 1
+        all_items.append(to_item(r, counters[r["country"]]))
+    with open("all_verified.json", "w", encoding="utf-8") as f:
+        json.dump({"generated_at": now, "count": len(all_items), "proxies": all_items},
+                  f, ensure_ascii=False, indent=1)
+    print("panel:", [(i["location"], i["ping"], i["verified"]) for i in items])
+
+
+if __name__ == "__main__":
+    main()
