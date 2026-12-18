@@ -586,7 +586,8 @@ def main():
                   "oceanaurora.heronglade.space",
                   "209.248.31.141", "waw.telehelp.one", "top.proxynet.tech",
                   "reedviolet.heronglade.space", "azure.kelpmoor.xyz",
-                  "mt11.telehelp.one", "sulone58.tidelark.cc"}
+                  "mt11.telehelp.one", "sulone58.tidelark.cc",
+                  "mt15.telehelp.one", "www.prxtg.top"}
 
     def sni_of(r):
         try:
@@ -601,6 +602,8 @@ def main():
         if sni_of(r).endswith((".ru", ".su", ".by")):
             continue
         if r["server"].lower() in PANEL_DENY:
+            continue
+        if r["country"] == "DE":  # 用户实测德国整国不通
             continue
         if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 6:
             continue
