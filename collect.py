@@ -39,13 +39,13 @@ TIMEOUT = 6
 CC_NAME = {"SG": "新加坡", "HK": "香港", "JP": "日本", "KR": "韩国",
            "TW": "台湾", "MY": "马来西亚", "TH": "泰国", "VN": "越南",
            "PH": "菲律宾", "ID": "印尼", "IN": "印度",
-           "US": "美国", "DE": "德国", "NL": "荷兰", "GB": "英国"}
+           "US": "美国", "DE": "德国", "NL": "荷兰", "GB": "英国", "RU": "俄罗斯", "FI": "芬兰", "FR": "法国"}
 CC_FLAG = {"SG": "🇸🇬", "HK": "🇭🇰", "JP": "🇯🇵", "KR": "🇰🇷",
            "TW": "🇹🇼", "MY": "🇲🇾", "TH": "🇹🇭", "VN": "🇻🇳",
            "PH": "🇵🇭", "ID": "🇮🇩", "IN": "🇮🇳",
-           "US": "🇺🇸", "DE": "🇩🇪", "NL": "🇳🇱", "GB": "🇬🇧"}
+           "US": "🇺🇸", "DE": "🇩🇪", "NL": "🇳🇱", "GB": "🇬🇧", "RU": "🇷🇺", "FI": "🇫🇮", "FR": "🇫🇷"}
 CC_PRIORITY = {"SG": 0, "HK": 1, "JP": 2, "KR": 3, "TW": 4, "MY": 5, "TH": 6,
-               "VN": 7, "PH": 8, "ID": 9, "IN": 10, "US": 11, "DE": 12, "NL": 13, "GB": 14}
+               "VN": 7, "PH": 8, "ID": 9, "IN": 10, "RU": 11, "FI": 12, "FR": 13, "US": 14, "DE": 15, "NL": 16, "GB": 17}
 WANTED = set(CC_PRIORITY)
 
 
@@ -454,7 +454,7 @@ def main():
     geolocate(cands)
     pool = [c for c in cands if c.get("country") in WANTED]
     # 每国封顶，避免候选爆炸；亚洲多留
-    caps = {"SG": 80, "HK": 80, "JP": 60, "KR": 60, "TW": 40, "MY": 40, "TH": 40, "VN": 40, "PH": 30, "ID": 30, "IN": 30, "US": 50, "DE": 25, "NL": 25, "GB": 25}
+    caps = {"SG": 80, "HK": 80, "JP": 60, "KR": 60, "TW": 40, "MY": 40, "TH": 40, "VN": 40, "PH": 30, "ID": 30, "IN": 30, "US": 50, "DE": 25, "NL": 25, "GB": 25, "RU": 60, "FI": 30, "FR": 30}
     by_cc = {}
     for c in pool:
         by_cc.setdefault(c["country"], []).append(c)
@@ -465,7 +465,7 @@ def main():
         for lst in (ee_items, other_items):
             lst.sort(key=lambda c: 0 if c["port"] == 443 else 1)
         cap = caps.get(cc, 10)
-        pool.extend(ee_items[:cap // 2] + other_items[:cap - cap // 2])
+        pool.extend(ee_items[:cap] + other_items[:max(4, cap // 4)])
     print("pool:", len(pool), {cc: len(v) for cc, v in by_cc.items()})
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=60) as ex:
@@ -492,15 +492,23 @@ def main():
     alive.sort(key=lambda r: (CC_PRIORITY[r["country"]],
                                0 if r["secret"].startswith("ee") else 1,
                                0 if r["port"] == 443 else 1, r["ms"]))
-    # 面板名单：最多 12 个，每国最多 4 个
+    # 面板名单：用户网络只通 FakeTLS(ee)，只上 ee；ee 不足 8 个才补其它
     panel, per_cc = [], Counter()
     for r in alive:
-        if per_cc[r["country"]] >= 4:
+        if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 4:
             continue
         per_cc[r["country"]] += 1
         panel.append(r)
         if len(panel) >= 12:
             break
+    if len(panel) < 8:
+        for r in alive:
+            if r in panel or per_cc[r["country"]] >= 4:
+                continue
+            per_cc[r["country"]] += 1
+            panel.append(r)
+            if len(panel) >= 12:
+                break
 
     def to_item(r, idx):
         cc = r["country"]
