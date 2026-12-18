@@ -174,7 +174,7 @@ def _ext(t, data):
     return _u16(t) + _u16(len(data)) + data
 
 
-def build_client_hello(key, domain):
+def build_client_hello(key, domain, scope="handshake"):
     domain_b = domain.encode()
     session_id = os.urandom(32)
     key_share = os.urandom(32)
@@ -216,7 +216,8 @@ def build_client_hello(key, domain):
                     + _u16(len(extensions_padded)) + extensions_padded)
     handshake = b"\x01" + len(body).to_bytes(3, "big") + body
     record = b"\x16\x03\x01" + _u16(len(handshake)) + handshake
-    digest = bytearray(hmac_mod.new(key, record, hashlib.sha256).digest())
+    hmac_data = record[5:] if scope == "handshake" else record
+    digest = bytearray(hmac_mod.new(key, hmac_data, hashlib.sha256).digest())
     ts = int(time.time())
     for i in range(4):
         digest[28 + i] ^= (ts >> (8 * i)) & 0xFF
@@ -244,7 +245,17 @@ def probe_faketls(host, port, secret_hex):
     domain = secret[17:].decode(errors="ignore")
     if "." not in domain:
         return False, "bad-domain"
-    record, client_random = build_client_hello(key, domain)
+    last_why = "unknown"
+    for scope in ("handshake", "record"):
+        ok, why = _probe_faketls_once(host, port, key, domain, scope)
+        if ok:
+            return True, why + "-" + scope
+        last_why = why
+    return False, last_why
+
+
+def _probe_faketls_once(host, port, key, domain, scope):
+    record, client_random = build_client_hello(key, domain, scope)
     deadline = time.time() + TIMEOUT
     with socket.create_connection((host, port), timeout=TIMEOUT) as sock:
         sock.sendall(record)
@@ -342,9 +353,12 @@ def main():
         by_cc.setdefault(c["country"], []).append(c)
     pool = []
     for cc, items in by_cc.items():
-        items.sort(key=lambda c: (0 if c["secret"].startswith("ee") else 1,
-                                  0 if c["port"] == 443 else 1))
-        pool.extend(items[:caps.get(cc, 10)])
+        ee_items = [c for c in items if c["secret"].startswith("ee")]
+        other_items = [c for c in items if not c["secret"].startswith("ee")]
+        for lst in (ee_items, other_items):
+            lst.sort(key=lambda c: 0 if c["port"] == 443 else 1)
+        cap = caps.get(cc, 10)
+        pool.extend(ee_items[:cap // 2] + other_items[:cap - cap // 2])
     print("pool:", len(pool), {cc: len(v) for cc, v in by_cc.items()})
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=60) as ex:
