@@ -498,13 +498,13 @@ def main():
         # 用户实测美国/德国不通，面板排除
         if r["country"] in ("US", "DE"):
             continue
-        if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 4:
+        if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 6:
             continue
         per_cc[r["country"]] += 1
         panel.append(r)
         if len(panel) >= 12:
             break
-    if len(panel) < 8:
+    if len(panel) < 4:
         for r in alive:
             if r["country"] in ("US", "DE"):
                 continue
