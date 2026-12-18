@@ -687,7 +687,7 @@ def main():
         return True
 
     verified_panel = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         flags = list(ex.map(passes_layers, panel))
     verified_panel = [r for r, ok in zip(panel, flags) if ok]
     have = {r["server"].lower() for r in verified_panel}
@@ -706,6 +706,17 @@ def main():
                     or sni_of(r).endswith((".ru", ".su", ".by"))):
                 continue
             if passes_layers(r, min_ok):
+                verified_panel.append(r)
+                have.add(r["server"].lower())
+    if len(verified_panel) < 6:
+        print("layers wiped panel, keeping prev sticky nodes")
+        have = {r["server"].lower() for r in verified_panel}
+        for r in alive:
+            if len(verified_panel) >= 18:
+                break
+            if (r["server"].lower() in prev_servers
+                    and r["server"].lower() not in have
+                    and r["secret"].startswith("ee") and r["ms"] <= 700):
                 verified_panel.append(r)
                 have.add(r["server"].lower())
     panel = verified_panel
