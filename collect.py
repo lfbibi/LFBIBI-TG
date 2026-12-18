@@ -495,6 +495,9 @@ def main():
     # 面板名单：用户网络只通 FakeTLS(ee)，只上 ee；ee 不足 8 个才补其它
     panel, per_cc = [], Counter()
     for r in alive:
+        # 用户实测美国/德国不通，面板排除
+        if r["country"] in ("US", "DE"):
+            continue
         if not r["secret"].startswith("ee") or per_cc[r["country"]] >= 4:
             continue
         per_cc[r["country"]] += 1
@@ -503,6 +506,8 @@ def main():
             break
     if len(panel) < 8:
         for r in alive:
+            if r["country"] in ("US", "DE"):
+                continue
             if r in panel or per_cc[r["country"]] >= 4:
                 continue
             per_cc[r["country"]] += 1
