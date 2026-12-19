@@ -654,7 +654,7 @@ def main():
                                0 if r["secret"].startswith("ee") else 1,
                                0 if r["port"] == 443 else 1, r["ms"]))
     # 用户实测不通的节点（服务器域名）拉黑
-    PANEL_DENY = {"prg.telehelp.one", "mt13.telehelp.one",
+    PANEL_DENY = {"forestheron.baysolar.click", "prg.telehelp.one", "mt13.telehelp.one",
                   "oceanaurora.heronglade.space",
                   "209.248.31.141", "waw.telehelp.one", "top.proxynet.tech",
                   "reedviolet.heronglade.space", "azure.kelpmoor.xyz",
@@ -742,6 +742,7 @@ def main():
             if len(verified_panel) >= 18:
                 break
             if (r["server"].lower() in prev_servers
+                    and r["server"].lower() not in PANEL_DENY
                     and r["server"].lower() not in have
                     and r["secret"].startswith("ee") and r["ms"] <= 700):
                 verified_panel.append(r)
