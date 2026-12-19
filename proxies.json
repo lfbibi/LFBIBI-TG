@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T20:22:54Z",
- "count": 7,
- "candidates": 465,
- "alive": 135,
+ "generated_at": "2026-12-19T21:00:11Z",
+ "count": 6,
+ "candidates": 494,
+ "alive": 153,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "162ms",
+   "ping": "204ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "142ms",
+   "ping": "180ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -32,11 +32,23 @@
    "location": "香港高速2",
    "flag": "🇭🇰",
    "country": "HK",
+   "server": "209.248.31.18",
+   "port": 443,
+   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "status": "online",
+   "ping": "183ms",
+   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "香港高速3",
+   "flag": "🇭🇰",
+   "country": "HK",
    "server": "888.yuyan.one",
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "171ms",
+   "ping": "207ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -44,48 +56,24 @@
    "location": "芬兰高速1",
    "flag": "🇫🇮",
    "country": "FI",
-   "server": "olivefable.brenktech.com",
-   "port": 8443,
-   "secret": "ee9f58ceb54a574a4997c3d06ae6ae3fa36f6c6976656661626c652e6272656e6b746563682e636f6d",
-   "status": "online",
-   "ping": "186ms",
-   "link": "tg://proxy?server=olivefable.brenktech.com&port=8443&secret=ee9f58ceb54a574a4997c3d06ae6ae3fa36f6c6976656661626c652e6272656e6b746563682e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "香港高速3",
-   "flag": "🇭🇰",
-   "country": "HK",
-   "server": "209.248.31.18",
+   "server": "pine.tarvenlogic.com",
    "port": 443,
-   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "secret": "ee672d90684641cc6872c26a8df8bb861c70696e652e74617276656e6c6f6769632e636f6d",
    "status": "online",
-   "ping": "144ms",
-   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "ping": "178ms",
+   "link": "tg://proxy?server=pine.tarvenlogic.com&port=443&secret=ee672d90684641cc6872c26a8df8bb861c70696e652e74617276656e6c6f6769632e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "芬兰高速2",
    "flag": "🇫🇮",
    "country": "FI",
-   "server": "seven.mtproxy.pw",
-   "port": 443,
-   "secret": "ee1cc4469f48e510ff94041731920d66986c69746536342e73697465",
+   "server": "amber.brenktech.com",
+   "port": 8443,
+   "secret": "ee9f58ceb54a574a4997c3d06ae6ae3fa3616d6265722e6272656e6b746563682e636f6d",
    "status": "online",
-   "ping": "190ms",
-   "link": "tg://proxy?server=seven.mtproxy.pw&port=443&secret=ee1cc4469f48e510ff94041731920d66986c69746536342e73697465",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "美国高速1",
-   "flag": "🇺🇸",
-   "country": "US",
-   "server": "canyon.paperteapot.com",
-   "port": 443,
-   "secret": "eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
-   "status": "online",
-   "ping": "201ms",
-   "link": "tg://proxy?server=canyon.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
+   "ping": "142ms",
+   "link": "tg://proxy?server=amber.brenktech.com&port=8443&secret=ee9f58ceb54a574a4997c3d06ae6ae3fa3616d6265722e6272656e6b746563682e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
