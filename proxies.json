@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T01:54:50Z",
- "count": 5,
- "candidates": 490,
- "alive": 159,
+ "generated_at": "2026-12-19T02:09:34Z",
+ "count": 6,
+ "candidates": 463,
+ "alive": 136,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "220ms",
+   "ping": "162ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "206ms",
+   "ping": "144ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -36,7 +36,7 @@
    "port": 443,
    "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "206ms",
+   "ping": "144ms",
    "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -48,20 +48,32 @@
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "238ms",
+   "ping": "165ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
-   "location": "美国高速1",
-   "flag": "🇺🇸",
-   "country": "US",
-   "server": "forestheron.baysolar.click",
-   "port": 443,
-   "secret": "ee1b23e2b8b77686e9178974a63cef7b78666f726573746865726f6e2e626179736f6c61722e636c69636b",
+   "location": "芬兰高速1",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "russia.knox-proxy.world",
+   "port": 4515,
+   "secret": "eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d",
    "status": "online",
-   "ping": "652ms",
-   "link": "tg://proxy?server=forestheron.baysolar.click&port=443&secret=ee1b23e2b8b77686e9178974a63cef7b78666f726573746865726f6e2e626179736f6c61722e636c69636b",
+   "ping": "426ms",
+   "link": "tg://proxy?server=russia.knox-proxy.world&port=4515&secret=eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "俄罗斯高速1",
+   "flag": "🇷🇺",
+   "country": "RU",
+   "server": "chto-za-internet.online",
+   "port": 443,
+   "secret": "eededaca910c735dcdadb6952778e3a2106368746f2d7a612d696e7465726e65742e6f6e6c696e65",
+   "status": "online",
+   "ping": "262ms",
+   "link": "tg://proxy?server=chto-za-internet.online&port=443&secret=eededaca910c735dcdadb6952778e3a2106368746f2d7a612d696e7465726e65742e6f6e6c696e65",
    "verified": "faketls-inner-record"
   }
  ]
