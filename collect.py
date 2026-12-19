@@ -572,7 +572,7 @@ def globalping_cn(server, port, sni, min_ok=6):
         return False
     gd_times, gd_total = gd
     print("globalping GD", server, len(gd_times), "/", gd_total)
-    if len(gd_times) < 2:
+    if len(gd_times) < 1:
         return False
     nat = globalping_measure(server, port, sni, [{"country": "CN"}], 10)
     if nat is None:
