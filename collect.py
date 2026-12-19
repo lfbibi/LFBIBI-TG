@@ -156,6 +156,9 @@ def collect_candidates():
         ("radikal-faketls", "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/faketls/tg.txt"),
         ("radikal-verified", "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/verified/tg.txt"),
         ("zakky-resistant", "https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt"),
+        ("ferhatacer90", "https://raw.githubusercontent.com/ferhatacer90/mtproxy-list/main/proxies.txt"),
+        ("argh94", "https://raw.githubusercontent.com/Argh94/Proxy-List/main/MTProto.txt"),
+        ("solisprit-all", "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt"),
     ]:
         try:
             text = fetch(url).decode(errors="ignore")
@@ -506,35 +509,40 @@ def check_host_asia(server, port):
         return True
 
 
-def globalping_cn(server, port, sni, min_ok=6):
-    """Globalping 大陆探针 HTTPS 拨号：10 个大陆探针至少 6 个 TCP 通且平均连接<=600ms。
-    实测能区分用户侧通/不通。API 异常时放行。"""
+GD_LOCATIONS = [{"city": "Guangzhou", "asn": 56040},
+                {"city": "Guangzhou", "asn": 45090},
+                {"city": "Dongguan"}, {"city": "Shenzhen"}]
+
+
+def globalping_measure(server, port, sni, locations, limit):
+    """返回 (tcp_times, total)；API 异常返回 None。"""
     try:
         body = json.dumps({
             "type": "http", "target": server,
-            "locations": [{"country": "CN"}], "limit": 10,
+            "locations": locations, "limit": limit,
             "measurementOptions": {
                 "protocol": "HTTPS", "port": port,
                 "request": {"method": "GET", "path": "/",
                             "host": sni or server}},
         }).encode()
-        req = urllib.request.Request(
-            "https://api.globalping.io/v1/measurements", data=body,
-            headers={"Content-Type": "application/json", "User-Agent": UA["User-Agent"]})
         mid = None
         for attempt in range(3):
+            req = urllib.request.Request(
+                "https://api.globalping.io/v1/measurements", data=body,
+                headers={"Content-Type": "application/json",
+                         "User-Agent": UA["User-Agent"]})
             try:
                 with urllib.request.urlopen(req, timeout=20) as resp:
                     payload = json.loads(resp.read().decode())
                 mid = payload.get("id")
                 if isinstance(mid, str):
                     break
-                print("globalping CN bad resp", server, str(payload)[:200])
+                print("globalping bad resp", server, str(payload)[:200])
             except Exception as e:
-                print("globalping CN post error", server, e)
+                print("globalping post error", server, e)
             time.sleep(5 + attempt * 5)
         if not isinstance(mid, str):
-            return False
+            return None
         for _ in range(8):
             time.sleep(3)
             req = urllib.request.Request(
@@ -547,19 +555,33 @@ def globalping_cn(server, port, sni, min_ok=6):
                 ((r.get("result") or {}).get("timings") or {}).get("tcp")
                 for r in results]
             tcp_times = [t for t in tcp_times if t is not None]
-            if len(tcp_times) >= min_ok and \
-                    sum(tcp_times) / len(tcp_times) <= 600:
-                return True
             if data.get("status") == "finished":
-                avg = sum(tcp_times) / max(1, len(tcp_times))
-                print("globalping CN", server, len(tcp_times), "/10 avg",
-                      round(avg), "ms")
-                return len(tcp_times) >= min_ok and avg <= 600
-        print("globalping CN timeout", server)
-        return False
+                return tcp_times, len(results)
+        print("globalping timeout", server)
+        return None
     except Exception as e:
-        print("globalping CN error", server, e)
+        print("globalping error", server, e)
+        return None
+
+
+def globalping_cn(server, port, sni, min_ok=6):
+    """两段大陆探针：先广东探针至少2通，再全国10探针至少min_ok通且平均<=600ms。
+    报错不放行。"""
+    gd = globalping_measure(server, port, sni, GD_LOCATIONS, 4)
+    if gd is None:
         return False
+    gd_times, gd_total = gd
+    print("globalping GD", server, len(gd_times), "/", gd_total)
+    if len(gd_times) < 2:
+        return False
+    nat = globalping_measure(server, port, sni, [{"country": "CN"}], 10)
+    if nat is None:
+        return False
+    tcp_times, total = nat
+    avg = sum(tcp_times) / max(1, len(tcp_times))
+    print("globalping CN", server, len(tcp_times), "/10 avg",
+          round(avg), "ms")
+    return len(tcp_times) >= min_ok and avg <= 600
 
 
 def main():
@@ -702,8 +724,8 @@ def main():
     for min_ok in (6, 4):
         if len(verified_panel) >= 18:
             break
-        batch = refill_pool[:36]
-        refill_pool = refill_pool[36:]
+        batch = refill_pool[:12]
+        refill_pool = refill_pool[12:]
         if not batch:
             break
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
