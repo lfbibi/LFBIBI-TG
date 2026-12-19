@@ -722,18 +722,19 @@ def main():
         and r["secret"].startswith("ee") and r["ms"] <= 700
         and not sni_of(r).endswith((".ru", ".su", ".by"))]
     for min_ok in (6, 4):
-        if len(verified_panel) >= 18:
-            break
-        batch = refill_pool[:12]
-        refill_pool = refill_pool[12:]
-        if not batch:
-            break
-        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-            flags = list(ex.map(lambda r: passes_layers(r, min_ok), batch))
-        for r, ok in zip(batch, flags):
-            if ok and len(verified_panel) < 18:
-                verified_panel.append(r)
-                have.add(r["server"].lower())
+        for _batch_no in range(3):
+            if len(verified_panel) >= 18:
+                break
+            batch = refill_pool[:12]
+            refill_pool = refill_pool[12:]
+            if not batch:
+                break
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+                flags = list(ex.map(lambda r: passes_layers(r, min_ok), batch))
+            for r, ok in zip(batch, flags):
+                if ok and len(verified_panel) < 18:
+                    verified_panel.append(r)
+                    have.add(r["server"].lower())
     if len(verified_panel) < 6:
         print("layers wiped panel, keeping prev sticky nodes")
         have = {r["server"].lower() for r in verified_panel}
