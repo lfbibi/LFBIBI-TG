@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-20T19:34:32Z",
- "count": 5,
- "candidates": 507,
- "alive": 151,
+ "generated_at": "2026-12-20T20:37:28Z",
+ "count": 9,
+ "candidates": 501,
+ "alive": 157,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "200ms",
+   "ping": "192ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "178ms",
+   "ping": "183ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -36,7 +36,7 @@
    "port": 443,
    "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "180ms",
+   "ping": "186ms",
    "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -48,7 +48,7 @@
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "211ms",
+   "ping": "234ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -56,12 +56,60 @@
    "location": "芬兰高速1",
    "flag": "🇫🇮",
    "country": "FI",
-   "server": "rix.telehelp.one",
+   "server": "core.proxynet.tech",
    "port": 443,
-   "secret": "ee65c74c29b98c0ad22eb0f2a7f0ac9b547269782e74656c6568656c702e6f6e65",
+   "secret": "ee6963f54d30b8aa1edf4777718f519652636f72652e70726f78796e65742e74656368",
    "status": "online",
-   "ping": "144ms",
-   "link": "tg://proxy?server=rix.telehelp.one&port=443&secret=ee65c74c29b98c0ad22eb0f2a7f0ac9b547269782e74656c6568656c702e6f6e65",
+   "ping": "166ms",
+   "link": "tg://proxy?server=core.proxynet.tech&port=443&secret=ee6963f54d30b8aa1edf4777718f519652636f72652e70726f78796e65742e74656368",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速2",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "cipher.tidalbirch.sbs",
+   "port": 443,
+   "secret": "ee6e1557d9ae190a4e74ab4084d9cffd226369706865722e746964616c62697263682e736273",
+   "status": "online",
+   "ping": "172ms",
+   "link": "tg://proxy?server=cipher.tidalbirch.sbs&port=443&secret=ee6e1557d9ae190a4e74ab4084d9cffd226369706865722e746964616c62697263682e736273",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速3",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "a21.mtjlpoto.fit",
+   "port": 443,
+   "secret": "ee22ff46ecf593ff44c7fc90b6a356e56b6c69746536342e73697465",
+   "status": "online",
+   "ping": "179ms",
+   "link": "tg://proxy?server=a21.mtjlpoto.fit&port=443&secret=ee22ff46ecf593ff44c7fc90b6a356e56b6c69746536342e73697465",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "美国高速1",
+   "flag": "🇺🇸",
+   "country": "US",
+   "server": "onyx.paperteapot.com",
+   "port": 443,
+   "secret": "ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "162ms",
+   "link": "tg://proxy?server=onyx.paperteapot.com&port=443&secret=ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速4",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "cloud.mtjlpoto.fit",
+   "port": 443,
+   "secret": "eeef7017f26c9ecb71ed8d760999294318636c6f75642e6d746a6c706f746f2e666974",
+   "status": "online",
+   "ping": "286ms",
+   "link": "tg://proxy?server=cloud.mtjlpoto.fit&port=443&secret=eeef7017f26c9ecb71ed8d760999294318636c6f75642e6d746a6c706f746f2e666974",
    "verified": "faketls-inner-record"
   }
  ]
