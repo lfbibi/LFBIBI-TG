@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-20T17:44:58Z",
- "count": 3,
- "candidates": 509,
- "alive": 152,
+ "generated_at": "2026-12-20T18:39:59Z",
+ "count": 8,
+ "candidates": 495,
+ "alive": 134,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "217ms",
+   "ping": "220ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,20 +24,80 @@
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "216ms",
+   "ping": "210ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "香港高速2",
+   "flag": "🇭🇰",
+   "country": "HK",
+   "server": "209.248.31.139",
+   "port": 443,
+   "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
+   "status": "online",
+   "ping": "198ms",
+   "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "香港高速3",
+   "flag": "🇭🇰",
+   "country": "HK",
+   "server": "209.248.31.18",
+   "port": 443,
+   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "status": "online",
+   "ping": "198ms",
+   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "芬兰高速1",
    "flag": "🇫🇮",
    "country": "FI",
-   "server": "over.telehelp.top",
+   "server": "tg24.telehelp.top",
    "port": 443,
-   "secret": "ee878e7aac944cd93088afc502214a1f7b6f7665722e74656c6568656c702e746f70",
+   "secret": "ee42f62948d9f40557b61c2e8b41effed164726976652e676f6f676c652e636f6d",
    "status": "online",
-   "ping": "125ms",
-   "link": "tg://proxy?server=over.telehelp.top&port=443&secret=ee878e7aac944cd93088afc502214a1f7b6f7665722e74656c6568656c702e746f70",
+   "ping": "114ms",
+   "link": "tg://proxy?server=tg24.telehelp.top&port=443&secret=ee42f62948d9f40557b61c2e8b41effed164726976652e676f6f676c652e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速2",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "ghost.telehelp.top",
+   "port": 443,
+   "secret": "ee557d91e76213a83d8dabcca1014d4ea964726976652e676f6f676c652e636f6d",
+   "status": "online",
+   "ping": "118ms",
+   "link": "tg://proxy?server=ghost.telehelp.top&port=443&secret=ee557d91e76213a83d8dabcca1014d4ea964726976652e676f6f676c652e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速3",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "77z.telehelp.top",
+   "port": 443,
+   "secret": "ee35888c63447fbe850611413ae180958f37377a2e74656c6568656c702e746f70",
+   "status": "online",
+   "ping": "210ms",
+   "link": "tg://proxy?server=77z.telehelp.top&port=443&secret=ee35888c63447fbe850611413ae180958f37377a2e74656c6568656c702e746f70",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速4",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "glow.tealbriar.xyz",
+   "port": 8443,
+   "secret": "ee161a50ae8c2609a3df6daa30ca2dfb9f6170692e766b2e636f6d",
+   "status": "online",
+   "ping": "110ms",
+   "link": "tg://proxy?server=glow.tealbriar.xyz&port=8443&secret=ee161a50ae8c2609a3df6daa30ca2dfb9f6170692e766b2e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
