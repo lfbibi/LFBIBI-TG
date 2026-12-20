@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-20T16:52:52Z",
- "count": 6,
- "candidates": 485,
- "alive": 151,
+ "generated_at": "2026-12-20T17:44:58Z",
+ "count": 3,
+ "candidates": 509,
+ "alive": 152,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "174ms",
+   "ping": "217ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,55 +24,19 @@
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "176ms",
+   "ping": "216ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "美国高速1",
-   "flag": "🇺🇸",
-   "country": "US",
-   "server": "feed.telehelp.one",
-   "port": 443,
-   "secret": "eef22675c689a74cb5ae135bd0732ee614666565642e74656c6568656c702e6f6e65",
-   "status": "online",
-   "ping": "691ms",
-   "link": "tg://proxy?server=feed.telehelp.one&port=443&secret=eef22675c689a74cb5ae135bd0732ee614666565642e74656c6568656c702e6f6e65",
    "verified": "faketls-inner-record"
   },
   {
    "location": "芬兰高速1",
    "flag": "🇫🇮",
    "country": "FI",
-   "server": "77z.telehelp.top",
-   "port": 443,
-   "secret": "ee35888c63447fbe850611413ae180958f37377a2e74656c6568656c702e746f70",
-   "status": "online",
-   "ping": "175ms",
-   "link": "tg://proxy?server=77z.telehelp.top&port=443&secret=ee35888c63447fbe850611413ae180958f37377a2e74656c6568656c702e746f70",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "芬兰高速2",
-   "flag": "🇫🇮",
-   "country": "FI",
-   "server": "core.proxynet.tech",
-   "port": 443,
-   "secret": "ee6963f54d30b8aa1edf4777718f519652636f72652e70726f78796e65742e74656368",
-   "status": "online",
-   "ping": "189ms",
-   "link": "tg://proxy?server=core.proxynet.tech&port=443&secret=ee6963f54d30b8aa1edf4777718f519652636f72652e70726f78796e65742e74656368",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "芬兰高速3",
-   "flag": "🇫🇮",
-   "country": "FI",
    "server": "over.telehelp.top",
    "port": 443,
    "secret": "ee878e7aac944cd93088afc502214a1f7b6f7665722e74656c6568656c702e746f70",
    "status": "online",
-   "ping": "212ms",
+   "ping": "125ms",
    "link": "tg://proxy?server=over.telehelp.top&port=443&secret=ee878e7aac944cd93088afc502214a1f7b6f7665722e74656c6568656c702e746f70",
    "verified": "faketls-inner-record"
   }
