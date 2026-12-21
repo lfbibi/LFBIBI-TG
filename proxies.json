@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-21T21:11:13Z",
- "count": 4,
- "candidates": 489,
- "alive": 158,
+ "generated_at": "2026-12-21T22:06:27Z",
+ "count": 7,
+ "candidates": 490,
+ "alive": 152,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "220ms",
+   "ping": "200ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "211ms",
+   "ping": "180ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -32,24 +32,60 @@
    "location": "香港高速2",
    "flag": "🇭🇰",
    "country": "HK",
-   "server": "209.248.31.18",
-   "port": 443,
-   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
-   "status": "online",
-   "ping": "214ms",
-   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "香港高速3",
-   "flag": "🇭🇰",
-   "country": "HK",
    "server": "888.yuyan.one",
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "216ms",
+   "ping": "214ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速1",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "191.44.90.143",
+   "port": 443,
+   "secret": "ee24c8636b7e946779a023ee708370719b6e79706f39342e6d6f73737772656e2e766970",
+   "status": "online",
+   "ping": "125ms",
+   "link": "tg://proxy?server=191.44.90.143&port=443&secret=ee24c8636b7e946779a023ee708370719b6e79706f39342e6d6f73737772656e2e766970",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速2",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "fast.mishutkin.click",
+   "port": 443,
+   "secret": "eef767ebee5708dadc985d58ad6e04560664726976652e676f6f676c652e636f6d",
+   "status": "online",
+   "ping": "156ms",
+   "link": "tg://proxy?server=fast.mishutkin.click&port=443&secret=eef767ebee5708dadc985d58ad6e04560664726976652e676f6f676c652e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速3",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "redflag.yazaebalsyadelatproxy.vip",
+   "port": 443,
+   "secret": "eeb8e5365580b9ad3c2ee355dfcbc245e5726564666c61672e79617a616562616c73796164656c617470726f78792e766970",
+   "status": "online",
+   "ping": "159ms",
+   "link": "tg://proxy?server=redflag.yazaebalsyadelatproxy.vip&port=443&secret=eeb8e5365580b9ad3c2ee355dfcbc245e5726564666c61672e79617a616562616c73796164656c617470726f78792e766970",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "美国高速1",
+   "flag": "🇺🇸",
+   "country": "US",
+   "server": "canyon.paperteapot.com",
+   "port": 443,
+   "secret": "eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "174ms",
+   "link": "tg://proxy?server=canyon.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
