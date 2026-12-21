@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-21T01:59:34Z",
- "count": 9,
- "candidates": 514,
- "alive": 176,
+ "generated_at": "2026-12-21T02:51:53Z",
+ "count": 8,
+ "candidates": 518,
+ "alive": 183,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "180ms",
+   "ping": "198ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "163ms",
+   "ping": "176ms",
    "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -36,7 +36,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "164ms",
+   "ping": "180ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -48,7 +48,7 @@
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "188ms",
+   "ping": "200ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -56,24 +56,24 @@
    "location": "芬兰高速1",
    "flag": "🇫🇮",
    "country": "FI",
-   "server": "best.proxies.baby",
-   "port": 443,
-   "secret": "eef51b5a3dd329c0e6057f1944000cf6af7777772e676f6f676c652e636f6d",
+   "server": "fast.proxies.baby",
+   "port": 8443,
+   "secret": "eef51b5a3dd329c0e6057f1944000cf6af666173742e70726f786965732e62616279",
    "status": "online",
-   "ping": "246ms",
-   "link": "tg://proxy?server=best.proxies.baby&port=443&secret=eef51b5a3dd329c0e6057f1944000cf6af7777772e676f6f676c652e636f6d",
+   "ping": "156ms",
+   "link": "tg://proxy?server=fast.proxies.baby&port=8443&secret=eef51b5a3dd329c0e6057f1944000cf6af666173742e70726f786965732e62616279",
    "verified": "faketls-inner-record"
   },
   {
    "location": "俄罗斯高速1",
    "flag": "🇷🇺",
    "country": "RU",
-   "server": "mobile.mishutkin.click",
+   "server": "sulo34.mosswren.vip",
    "port": 443,
-   "secret": "eed052c02f3e13fa55568670fa5df149086d6f62696c652e6d69736875746b696e2e636c69636b",
+   "secret": "ee920a4026fcc79354d87c30db9280e57873756c6f33342e6d6f73737772656e2e766970",
    "status": "online",
-   "ping": "204ms",
-   "link": "tg://proxy?server=mobile.mishutkin.click&port=443&secret=eed052c02f3e13fa55568670fa5df149086d6f62696c652e6d69736875746b696e2e636c69636b",
+   "ping": "159ms",
+   "link": "tg://proxy?server=sulo34.mosswren.vip&port=443&secret=ee920a4026fcc79354d87c30db9280e57873756c6f33342e6d6f73737772656e2e766970",
    "verified": "faketls-inner-record"
   },
   {
@@ -84,7 +84,7 @@
    "port": 443,
    "secret": "eec8017bc0cd6ea4b51ca268fb7b3aba6237372e6d69736875746b696e2e636c69636b",
    "status": "online",
-   "ping": "212ms",
+   "ping": "174ms",
    "link": "tg://proxy?server=77.mishutkin.click&port=443&secret=eec8017bc0cd6ea4b51ca268fb7b3aba6237372e6d69736875746b696e2e636c69636b",
    "verified": "faketls-inner-record"
   },
@@ -92,24 +92,12 @@
    "location": "俄罗斯高速3",
    "flag": "🇷🇺",
    "country": "RU",
-   "server": "sulo34.mosswren.vip",
+   "server": "mobile.mishutkin.click",
    "port": 443,
-   "secret": "ee920a4026fcc79354d87c30db9280e57873756c6f33342e6d6f73737772656e2e766970",
+   "secret": "eed052c02f3e13fa55568670fa5df149086d6f62696c652e6d69736875746b696e2e636c69636b",
    "status": "online",
-   "ping": "261ms",
-   "link": "tg://proxy?server=sulo34.mosswren.vip&port=443&secret=ee920a4026fcc79354d87c30db9280e57873756c6f33342e6d6f73737772656e2e766970",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "芬兰高速2",
-   "flag": "🇫🇮",
-   "country": "FI",
-   "server": "kapopo47.lite64.top",
-   "port": 443,
-   "secret": "eece3e2e2820eac71be8f06a9cd893abc06c69746536342e73697465",
-   "status": "online",
-   "ping": "306ms",
-   "link": "tg://proxy?server=kapopo47.lite64.top&port=443&secret=eece3e2e2820eac71be8f06a9cd893abc06c69746536342e73697465",
+   "ping": "177ms",
+   "link": "tg://proxy?server=mobile.mishutkin.click&port=443&secret=eed052c02f3e13fa55568670fa5df149086d6f62696c652e6d69736875746b696e2e636c69636b",
    "verified": "faketls-inner-record"
   }
  ]
