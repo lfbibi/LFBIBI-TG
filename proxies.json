@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-21T07:01:22Z",
- "count": 5,
- "candidates": 512,
- "alive": 169,
+ "generated_at": "2026-12-21T08:24:30Z",
+ "count": 3,
+ "candidates": 516,
+ "alive": 159,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "175ms",
+   "ping": "228ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "156ms",
+   "ping": "215ms",
    "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -36,32 +36,8 @@
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "185ms",
+   "ping": "228ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "芬兰高速1",
-   "flag": "🇫🇮",
-   "country": "FI",
-   "server": "falcon.lite64.xyz",
-   "port": 443,
-   "secret": "ee7bdcba40ac746e31201b59bc8eb5f9ae6c69746536342e73697465",
-   "status": "online",
-   "ping": "307ms",
-   "link": "tg://proxy?server=falcon.lite64.xyz&port=443&secret=ee7bdcba40ac746e31201b59bc8eb5f9ae6c69746536342e73697465",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "芬兰高速2",
-   "flag": "🇫🇮",
-   "country": "FI",
-   "server": "beacon.mtproxy.cc",
-   "port": 443,
-   "secret": "eeef7017f26c9ecb71ed8d760999294318626561636f6e2e6d7470726f78792e6363",
-   "status": "online",
-   "ping": "439ms",
-   "link": "tg://proxy?server=beacon.mtproxy.cc&port=443&secret=eeef7017f26c9ecb71ed8d760999294318626561636f6e2e6d7470726f78792e6363",
    "verified": "faketls-inner-record"
   }
  ]
