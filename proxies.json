@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T11:33:35Z",
- "count": 5,
- "candidates": 479,
- "alive": 142,
+ "generated_at": "2026-12-22T12:15:14Z",
+ "count": 6,
+ "candidates": 489,
+ "alive": 145,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "148ms",
+   "ping": "152ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -36,7 +36,7 @@
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "167ms",
+   "ping": "163ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -48,7 +48,7 @@
    "port": 443,
    "secret": "eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "200ms",
+   "ping": "172ms",
    "link": "tg://proxy?server=canyon.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -60,8 +60,20 @@
    "port": 443,
    "secret": "ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "686ms",
+   "ping": "188ms",
    "link": "tg://proxy?server=onyx.paperteapot.com&port=443&secret=ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "香港高速3",
+   "flag": "🇭🇰",
+   "country": "HK",
+   "server": "209.248.31.18",
+   "port": 443,
+   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "status": "online",
+   "ping": "154ms",
+   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
