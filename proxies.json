@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-23T23:03:35Z",
- "count": 5,
- "candidates": 474,
- "alive": 133,
+ "generated_at": "2026-12-24T00:00:32Z",
+ "count": 6,
+ "candidates": 473,
+ "alive": 128,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "205ms",
+   "ping": "206ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -36,7 +36,7 @@
    "port": 443,
    "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "206ms",
+   "ping": "208ms",
    "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -48,7 +48,7 @@
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "260ms",
+   "ping": "225ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -56,11 +56,23 @@
    "location": "美国高速1",
    "flag": "🇺🇸",
    "country": "US",
+   "server": "canyon.paperteapot.com",
+   "port": 443,
+   "secret": "eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "142ms",
+   "link": "tg://proxy?server=canyon.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "美国高速2",
+   "flag": "🇺🇸",
+   "country": "US",
    "server": "feed.telehelp.one",
    "port": 443,
    "secret": "eef22675c689a74cb5ae135bd0732ee614666565642e74656c6568656c702e6f6e65",
    "status": "online",
-   "ping": "125ms",
+   "ping": "123ms",
    "link": "tg://proxy?server=feed.telehelp.one&port=443&secret=eef22675c689a74cb5ae135bd0732ee614666565642e74656c6568656c702e6f6e65",
    "verified": "faketls-inner-record"
   }
