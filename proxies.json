@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-25T00:05:24Z",
- "count": 7,
- "candidates": 492,
- "alive": 152,
+ "generated_at": "2026-12-25T01:54:43Z",
+ "count": 11,
+ "candidates": 483,
+ "alive": 140,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,8 +12,20 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "170ms",
+   "ping": "180ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "新加坡高速2",
+   "flag": "🇸🇬",
+   "country": "SG",
+   "server": "lemonzephyr.brenktech.com",
+   "port": 8443,
+   "secret": "eecac99ecf849825c59b9dcad58c449cd86c656d6f6e7a65706879722e6272656e6b746563682e636f6d",
+   "status": "online",
+   "ping": "198ms",
+   "link": "tg://proxy?server=lemonzephyr.brenktech.com&port=8443&secret=eecac99ecf849825c59b9dcad58c449cd86c656d6f6e7a65706879722e6272656e6b746563682e636f6d",
    "verified": "faketls-inner-record"
   },
   {
@@ -24,7 +36,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "148ms",
+   "ping": "165ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -32,24 +44,72 @@
    "location": "香港高速2",
    "flag": "🇭🇰",
    "country": "HK",
+   "server": "209.248.31.18",
+   "port": 443,
+   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "status": "online",
+   "ping": "179ms",
+   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "香港高速3",
+   "flag": "🇭🇰",
+   "country": "HK",
    "server": "888.yuyan.one",
    "port": 28109,
    "secret": "eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "174ms",
+   "ping": "200ms",
    "link": "tg://proxy?server=888.yuyan.one&port=28109&secret=eed7f63ccc1519df8129c841b9e9f5afcb7777772e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "印尼高速1",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "pineridge.paperteapot.com",
+   "port": 443,
+   "secret": "eee8fbd90e305d245c751fd708c9c21c5b70696e6572696467652e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "688ms",
+   "link": "tg://proxy?server=pineridge.paperteapot.com&port=443&secret=eee8fbd90e305d245c751fd708c9c21c5b70696e6572696467652e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "芬兰高速1",
    "flag": "🇫🇮",
    "country": "FI",
-   "server": "river.ostrelcraft.com",
+   "server": "heron.paperteapot.com",
    "port": 443,
-   "secret": "ee0d26252934bc51c462b3ff58e0fe53ce72697665722e6f737472656c63726166742e636f6d",
+   "secret": "eed09fb30e9ba945e3eb272875413c8c946865726f6e2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "200ms",
-   "link": "tg://proxy?server=river.ostrelcraft.com&port=443&secret=ee0d26252934bc51c462b3ff58e0fe53ce72697665722e6f737472656c63726166742e636f6d",
+   "ping": "280ms",
+   "link": "tg://proxy?server=heron.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c946865726f6e2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速2",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "ashbrook.paperteapot.com",
+   "port": 8443,
+   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a161736862726f6f6b2e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "168ms",
+   "link": "tg://proxy?server=ashbrook.paperteapot.com&port=8443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a161736862726f6f6b2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速3",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "hawthorn.paperteapot.com",
+   "port": 8443,
+   "secret": "eeb8bc37ab31200fc39ffcbd38e9b4a7f968617774686f726e2e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "680ms",
+   "link": "tg://proxy?server=hawthorn.paperteapot.com&port=8443&secret=eeb8bc37ab31200fc39ffcbd38e9b4a7f968617774686f726e2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
@@ -60,32 +120,20 @@
    "port": 443,
    "secret": "eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "176ms",
+   "ping": "208ms",
    "link": "tg://proxy?server=canyon.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
-   "location": "新加坡高速2",
-   "flag": "🇸🇬",
-   "country": "SG",
-   "server": "blossomdune.brenktech.com",
-   "port": 8443,
-   "secret": "ee54dfb7a5854011f39c784a830829be68626c6f73736f6d64756e652e6272656e6b746563682e636f6d",
-   "status": "online",
-   "ping": "171ms",
-   "link": "tg://proxy?server=blossomdune.brenktech.com&port=8443&secret=ee54dfb7a5854011f39c784a830829be68626c6f73736f6d64756e652e6272656e6b746563682e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "芬兰高速2",
-   "flag": "🇫🇮",
-   "country": "FI",
-   "server": "pineridge.paperteapot.com",
+   "location": "美国高速2",
+   "flag": "🇺🇸",
+   "country": "US",
+   "server": "onyx.paperteapot.com",
    "port": 443,
-   "secret": "eee8fbd90e305d245c751fd708c9c21c5b70696e6572696467652e7061706572746561706f742e636f6d",
+   "secret": "ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "191ms",
-   "link": "tg://proxy?server=pineridge.paperteapot.com&port=443&secret=eee8fbd90e305d245c751fd708c9c21c5b70696e6572696467652e7061706572746561706f742e636f6d",
+   "ping": "210ms",
+   "link": "tg://proxy?server=onyx.paperteapot.com&port=443&secret=ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
