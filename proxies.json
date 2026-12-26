@@ -1,43 +1,43 @@
 {
- "generated_at": "2026-12-26T15:03:28Z",
+ "generated_at": "2026-12-26T16:34:16Z",
  "count": 3,
- "candidates": 537,
- "alive": 180,
+ "candidates": 548,
+ "alive": 185,
  "proxies": [
   {
    "location": "新加坡高速1",
-   "flag": "🇸🇬",
-   "country": "SG",
-   "server": "52.220.200.88",
-   "port": 9530,
-   "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
-   "status": "online",
-   "ping": "218ms",
-   "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "新加坡高速2",
    "flag": "🇸🇬",
    "country": "SG",
    "server": "oakbrook.paperteapot.com",
    "port": 443,
    "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "132ms",
+   "ping": "134ms",
    "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "新加坡高速2",
+   "flag": "🇸🇬",
+   "country": "SG",
+   "server": "52.220.200.88",
+   "port": 9530,
+   "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
+   "status": "online",
+   "ping": "199ms",
+   "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "新加坡高速3",
    "flag": "🇸🇬",
    "country": "SG",
-   "server": "pinemeadow.paperteapot.com",
-   "port": 443,
-   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a170696e656d6561646f772e7061706572746561706f742e636f6d",
+   "server": "oakpath.paperteapot.com",
+   "port": 8443,
+   "secret": "eeeb6aa67c9a2a2c8f67b23b1aee1f2ae26f616b706174682e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "119ms",
-   "link": "tg://proxy?server=pinemeadow.paperteapot.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e656d6561646f772e7061706572746561706f742e636f6d",
+   "ping": "165ms",
+   "link": "tg://proxy?server=oakpath.paperteapot.com&port=8443&secret=eeeb6aa67c9a2a2c8f67b23b1aee1f2ae26f616b706174682e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
