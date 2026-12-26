@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-26T12:02:00Z",
- "count": 4,
- "candidates": 517,
- "alive": 160,
+ "generated_at": "2026-12-26T13:42:32Z",
+ "count": 6,
+ "candidates": 560,
+ "alive": 180,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,44 +12,68 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "165ms",
+   "ping": "198ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "印尼高速1",
-   "flag": "🇮🇩",
-   "country": "ID",
-   "server": "pinelake.paperteapot.com",
-   "port": 443,
-   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a170696e656c616b652e7061706572746561706f742e636f6d",
-   "status": "online",
-   "ping": "684ms",
-   "link": "tg://proxy?server=pinelake.paperteapot.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e656c616b652e7061706572746561706f742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "芬兰高速1",
-   "flag": "🇫🇮",
-   "country": "FI",
-   "server": "oakpath.paperteapot.com",
-   "port": 8443,
-   "secret": "eeeb6aa67c9a2a2c8f67b23b1aee1f2ae26f616b706174682e7061706572746561706f742e636f6d",
-   "status": "online",
-   "ping": "214ms",
-   "link": "tg://proxy?server=oakpath.paperteapot.com&port=8443&secret=eeeb6aa67c9a2a2c8f67b23b1aee1f2ae26f616b706174682e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "新加坡高速2",
    "flag": "🇸🇬",
    "country": "SG",
-   "server": "river.ostrelcraft.com",
-   "port": 8443,
-   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a172697665722e6f737472656c63726166742e636f6d",
+   "server": "oakbrook.paperteapot.com",
+   "port": 443,
+   "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "224ms",
-   "link": "tg://proxy?server=river.ostrelcraft.com&port=8443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a172697665722e6f737472656c63726166742e636f6d",
+   "ping": "158ms",
+   "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "新加坡高速3",
+   "flag": "🇸🇬",
+   "country": "SG",
+   "server": "thymeladle.com",
+   "port": 8443,
+   "secret": "ee3969bdb5490142fe6d6e510a530e73b061736862726f6f6b2e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "148ms",
+   "link": "tg://proxy?server=thymeladle.com&port=8443&secret=ee3969bdb5490142fe6d6e510a530e73b061736862726f6f6b2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "印尼高速1",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "heron.paperteapot.com",
+   "port": 443,
+   "secret": "eed09fb30e9ba945e3eb272875413c8c946865726f6e2e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "143ms",
+   "link": "tg://proxy?server=heron.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c946865726f6e2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "印尼高速2",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "pondgrass.paperteapot.com",
+   "port": 8443,
+   "secret": "ee065f62c0af4d52a67f9ba6973d57b8d8706f6e6467726173732e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "187ms",
+   "link": "tg://proxy?server=pondgrass.paperteapot.com&port=8443&secret=ee065f62c0af4d52a67f9ba6973d57b8d8706f6e6467726173732e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "新加坡高速4",
+   "flag": "🇸🇬",
+   "country": "SG",
+   "server": "pinemeadow.paperteapot.com",
+   "port": 8443,
+   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a170696e656d6561646f772e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "173ms",
+   "link": "tg://proxy?server=pinemeadow.paperteapot.com&port=8443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e656d6561646f772e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
