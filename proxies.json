@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-26T11:07:04Z",
+ "generated_at": "2026-12-26T12:02:00Z",
  "count": 4,
- "candidates": 537,
- "alive": 163,
+ "candidates": 517,
+ "alive": 160,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,44 +12,44 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "202ms",
+   "ping": "165ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "印尼高速1",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "pinelake.paperteapot.com",
+   "port": 443,
+   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a170696e656c616b652e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "684ms",
+   "link": "tg://proxy?server=pinelake.paperteapot.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e656c616b652e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "芬兰高速1",
    "flag": "🇫🇮",
    "country": "FI",
-   "server": "pinepath.paperteapot.com",
+   "server": "oakpath.paperteapot.com",
    "port": 8443,
-   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a170696e65706174682e7061706572746561706f742e636f6d",
+   "secret": "eeeb6aa67c9a2a2c8f67b23b1aee1f2ae26f616b706174682e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "385ms",
-   "link": "tg://proxy?server=pinepath.paperteapot.com&port=8443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e65706174682e7061706572746561706f742e636f6d",
+   "ping": "214ms",
+   "link": "tg://proxy?server=oakpath.paperteapot.com&port=8443&secret=eeeb6aa67c9a2a2c8f67b23b1aee1f2ae26f616b706174682e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "新加坡高速2",
    "flag": "🇸🇬",
    "country": "SG",
-   "server": "ash.corvellane.com",
-   "port": 8443,
-   "secret": "ee526aa6277458ca6e1d686996ce56d2136173682e636f7276656c6c616e652e636f6d",
-   "status": "online",
-   "ping": "174ms",
-   "link": "tg://proxy?server=ash.corvellane.com&port=8443&secret=ee526aa6277458ca6e1d686996ce56d2136173682e636f7276656c6c616e652e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "新加坡高速3",
-   "flag": "🇸🇬",
-   "country": "SG",
    "server": "river.ostrelcraft.com",
-   "port": 443,
-   "secret": "ee0d26252934bc51c462b3ff58e0fe53ce72697665722e6f737472656c63726166742e636f6d",
+   "port": 8443,
+   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a172697665722e6f737472656c63726166742e636f6d",
    "status": "online",
-   "ping": "172ms",
-   "link": "tg://proxy?server=river.ostrelcraft.com&port=443&secret=ee0d26252934bc51c462b3ff58e0fe53ce72697665722e6f737472656c63726166742e636f6d",
+   "ping": "224ms",
+   "link": "tg://proxy?server=river.ostrelcraft.com&port=8443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a172697665722e6f737472656c63726166742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
