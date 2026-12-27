@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-27T07:47:58Z",
+ "generated_at": "2026-12-27T08:37:27Z",
  "count": 3,
- "candidates": 498,
- "alive": 144,
+ "candidates": 527,
+ "alive": 168,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,32 +12,32 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "161ms",
+   "ping": "183ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
-   "location": "新加坡高速2",
-   "flag": "🇸🇬",
-   "country": "SG",
-   "server": "pineridge.paperteapot.com",
+   "location": "香港高速1",
+   "flag": "🇭🇰",
+   "country": "HK",
+   "server": "209.248.31.18",
    "port": 443,
-   "secret": "eee8fbd90e305d245c751fd708c9c21c5b70696e6572696467652e7061706572746561706f742e636f6d",
+   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "214ms",
-   "link": "tg://proxy?server=pineridge.paperteapot.com&port=443&secret=eee8fbd90e305d245c751fd708c9c21c5b70696e6572696467652e7061706572746561706f742e636f6d",
+   "ping": "162ms",
+   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "印尼高速1",
    "flag": "🇮🇩",
    "country": "ID",
-   "server": "pondgrass.paperteapot.com",
+   "server": "brambleoven.com",
    "port": 8443,
-   "secret": "ee065f62c0af4d52a67f9ba6973d57b8d8706f6e6467726173732e7061706572746561706f742e636f6d",
+   "secret": "ee3969bdb5490142fe6d6e510a530e73b070696e6572696467652e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "189ms",
-   "link": "tg://proxy?server=pondgrass.paperteapot.com&port=8443&secret=ee065f62c0af4d52a67f9ba6973d57b8d8706f6e6467726173732e7061706572746561706f742e636f6d",
+   "ping": "188ms",
+   "link": "tg://proxy?server=brambleoven.com&port=8443&secret=ee3969bdb5490142fe6d6e510a530e73b070696e6572696467652e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
