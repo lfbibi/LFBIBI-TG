@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-27T15:03:05Z",
- "count": 3,
- "candidates": 517,
- "alive": 164,
+ "generated_at": "2026-12-27T15:31:36Z",
+ "count": 4,
+ "candidates": 547,
+ "alive": 172,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,31 +12,43 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "164ms",
+   "ping": "194ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "新加坡高速2",
-   "flag": "🇸🇬",
-   "country": "SG",
-   "server": "oakbrook.paperteapot.com",
-   "port": 443,
-   "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
-   "status": "online",
-   "ping": "165ms",
-   "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "印尼高速1",
    "flag": "🇮🇩",
    "country": "ID",
+   "server": "oakbrook.paperteapot.com",
+   "port": 443,
+   "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "168ms",
+   "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "芬兰高速1",
+   "flag": "🇫🇮",
+   "country": "FI",
+   "server": "polar.tealbriar.xyz",
+   "port": 8443,
+   "secret": "eed8e23b55798e53b64877d42e6ef94a3f6170692e766b2e636f6d",
+   "status": "online",
+   "ping": "668ms",
+   "link": "tg://proxy?server=polar.tealbriar.xyz&port=8443&secret=eed8e23b55798e53b64877d42e6ef94a3f6170692e766b2e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "新加坡高速2",
+   "flag": "🇸🇬",
+   "country": "SG",
    "server": "heron.paperteapot.com",
    "port": 443,
    "secret": "eed09fb30e9ba945e3eb272875413c8c946865726f6e2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "198ms",
+   "ping": "168ms",
    "link": "tg://proxy?server=heron.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c946865726f6e2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
