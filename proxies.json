@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-27T11:01:16Z",
- "count": 4,
- "candidates": 470,
- "alive": 130,
+ "generated_at": "2026-12-27T11:36:27Z",
+ "count": 3,
+ "candidates": 555,
+ "alive": 181,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "182ms",
+   "ping": "220ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,31 +24,19 @@
    "port": 8443,
    "secret": "eed8e23b55798e53b64877d42e6ef94a3f6170692e766b2e636f6d",
    "status": "online",
-   "ping": "196ms",
+   "ping": "624ms",
    "link": "tg://proxy?server=polar.tealbriar.xyz&port=8443&secret=eed8e23b55798e53b64877d42e6ef94a3f6170692e766b2e636f6d",
    "verified": "faketls-inner-record"
   },
   {
-   "location": "香港高速1",
-   "flag": "🇭🇰",
-   "country": "HK",
-   "server": "209.248.31.139",
-   "port": 443,
-   "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
-   "status": "online",
-   "ping": "166ms",
-   "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "新加坡高速3",
-   "flag": "🇸🇬",
-   "country": "SG",
+   "location": "印尼高速1",
+   "flag": "🇮🇩",
+   "country": "ID",
    "server": "oakbrook.paperteapot.com",
    "port": 443,
    "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "185ms",
+   "ping": "130ms",
    "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
