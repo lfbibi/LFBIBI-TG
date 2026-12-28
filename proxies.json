@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T11:42:58Z",
+ "generated_at": "2026-12-28T12:46:13Z",
  "count": 1,
- "candidates": 532,
- "alive": 170,
+ "candidates": 519,
+ "alive": 174,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "219ms",
+   "ping": "198ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   }
