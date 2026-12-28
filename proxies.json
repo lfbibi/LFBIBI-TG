@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T12:46:13Z",
- "count": 1,
- "candidates": 519,
- "alive": 174,
+ "generated_at": "2026-12-28T13:58:39Z",
+ "count": 2,
+ "candidates": 529,
+ "alive": 183,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,8 +12,20 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "198ms",
+   "ping": "220ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "新加坡高速2",
+   "flag": "🇸🇬",
+   "country": "SG",
+   "server": "polar.tealbriar.xyz",
+   "port": 8443,
+   "secret": "eed8e23b55798e53b64877d42e6ef94a3f6170692e766b2e636f6d",
+   "status": "online",
+   "ping": "106ms",
+   "link": "tg://proxy?server=polar.tealbriar.xyz&port=8443&secret=eed8e23b55798e53b64877d42e6ef94a3f6170692e766b2e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
