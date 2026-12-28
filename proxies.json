@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T02:02:19Z",
+ "generated_at": "2026-12-28T03:51:39Z",
  "count": 4,
- "candidates": 512,
- "alive": 163,
+ "candidates": 527,
+ "alive": 166,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "218ms",
+   "ping": "198ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -20,35 +20,35 @@
    "location": "香港高速1",
    "flag": "🇭🇰",
    "country": "HK",
-   "server": "209.248.31.139",
+   "server": "209.248.31.18",
    "port": 443,
-   "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
+   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "206ms",
-   "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
+   "ping": "174ms",
+   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "香港高速2",
    "flag": "🇭🇰",
    "country": "HK",
-   "server": "209.248.31.18",
+   "server": "209.248.31.139",
    "port": 443,
-   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "206ms",
-   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
+   "ping": "175ms",
+   "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
-   "location": "新加坡高速2",
-   "flag": "🇸🇬",
-   "country": "SG",
+   "location": "芬兰高速1",
+   "flag": "🇫🇮",
+   "country": "FI",
    "server": "oakbrook.paperteapot.com",
    "port": 443,
    "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "125ms",
+   "ping": "140ms",
    "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
