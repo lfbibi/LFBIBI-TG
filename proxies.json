@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-28T13:58:39Z",
- "count": 2,
- "candidates": 529,
+ "generated_at": "2026-12-28T14:50:14Z",
+ "count": 3,
+ "candidates": 527,
  "alive": 183,
  "proxies": [
   {
@@ -12,20 +12,32 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "220ms",
+   "ping": "216ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
-   "location": "新加坡高速2",
-   "flag": "🇸🇬",
-   "country": "SG",
-   "server": "polar.tealbriar.xyz",
+   "location": "印尼高速1",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "heathmeadow.dornavolt.com",
    "port": 8443,
-   "secret": "eed8e23b55798e53b64877d42e6ef94a3f6170692e766b2e636f6d",
+   "secret": "eea4e91b0e8b6fd4dda0196cfbd4224f7d68656174686d6561646f772e646f726e61766f6c742e636f6d",
    "status": "online",
-   "ping": "106ms",
-   "link": "tg://proxy?server=polar.tealbriar.xyz&port=8443&secret=eed8e23b55798e53b64877d42e6ef94a3f6170692e766b2e636f6d",
+   "ping": "123ms",
+   "link": "tg://proxy?server=heathmeadow.dornavolt.com&port=8443&secret=eea4e91b0e8b6fd4dda0196cfbd4224f7d68656174686d6561646f772e646f726e61766f6c742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "印尼高速2",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "buns.lanternloaf.com",
+   "port": 8443,
+   "secret": "ee0e34c2581e2ce629f091dd6f00ecadad6865617468706174682e646f726e61766f6c742e636f6d",
+   "status": "online",
+   "ping": "664ms",
+   "link": "tg://proxy?server=buns.lanternloaf.com&port=8443&secret=ee0e34c2581e2ce629f091dd6f00ecadad6865617468706174682e646f726e61766f6c742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
