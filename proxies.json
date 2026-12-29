@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T14:25:25Z",
- "count": 6,
- "candidates": 503,
- "alive": 160,
+ "generated_at": "2026-12-29T15:17:08Z",
+ "count": 2,
+ "candidates": 522,
+ "alive": 159,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "169ms",
+   "ping": "222ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -20,60 +20,12 @@
    "location": "波兰高速1",
    "flag": "🇵🇱",
    "country": "PL",
-   "server": "oakbrook.paperteapot.com",
-   "port": 443,
-   "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
-   "status": "online",
-   "ping": "170ms",
-   "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "波兰高速2",
-   "flag": "🇵🇱",
-   "country": "PL",
    "server": "otp.telehelp.one",
    "port": 443,
    "secret": "ee48f7567458cf3a72f872535c1a1cf88b6f74702e74656c6568656c702e6f6e65",
    "status": "online",
-   "ping": "666ms",
+   "ping": "120ms",
    "link": "tg://proxy?server=otp.telehelp.one&port=443&secret=ee48f7567458cf3a72f872535c1a1cf88b6f74702e74656c6568656c702e6f6e65",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "波兰高速3",
-   "flag": "🇵🇱",
-   "country": "PL",
-   "server": "boost.fastprx.top",
-   "port": 443,
-   "secret": "ee5099fb539ecaf232c0f374bfcefd0265626f6f73742e666173747072782e746f70",
-   "status": "online",
-   "ping": "676ms",
-   "link": "tg://proxy?server=boost.fastprx.top&port=443&secret=ee5099fb539ecaf232c0f374bfcefd0265626f6f73742e666173747072782e746f70",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "波兰高速4",
-   "flag": "🇵🇱",
-   "country": "PL",
-   "server": "cdn.telehelp.top",
-   "port": 443,
-   "secret": "ee4f3308bc6f67badccc790bf30f15f3de63646e2e74656c6568656c702e746f70",
-   "status": "online",
-   "ping": "691ms",
-   "link": "tg://proxy?server=cdn.telehelp.top&port=443&secret=ee4f3308bc6f67badccc790bf30f15f3de63646e2e74656c6568656c702e746f70",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "波兰高速5",
-   "flag": "🇵🇱",
-   "country": "PL",
-   "server": "online.prxtg.top",
-   "port": 443,
-   "secret": "eeb0e34b2c1bef72ac06b44351571b978e6f6e6c696e652e70727874672e746f70",
-   "status": "online",
-   "ping": "696ms",
-   "link": "tg://proxy?server=online.prxtg.top&port=443&secret=eeb0e34b2c1bef72ac06b44351571b978e6f6e6c696e652e70727874672e746f70",
    "verified": "faketls-inner-record"
   }
  ]
