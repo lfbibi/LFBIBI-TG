@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T23:09:11Z",
- "count": 6,
- "candidates": 513,
- "alive": 159,
+ "generated_at": "2026-12-29T00:03:45Z",
+ "count": 7,
+ "candidates": 505,
+ "alive": 158,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "220ms",
+   "ping": "225ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "198ms",
+   "ping": "204ms",
    "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -36,7 +36,7 @@
    "port": 443,
    "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "214ms",
+   "ping": "205ms",
    "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -44,36 +44,48 @@
    "location": "波兰高速1",
    "flag": "🇵🇱",
    "country": "PL",
-   "server": "pinelake.paperteapot.com",
+   "server": "mist.ostrelcraft.com",
    "port": 443,
-   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a170696e656c616b652e7061706572746561706f742e636f6d",
+   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a16d6973742e6f737472656c63726166742e636f6d",
    "status": "online",
-   "ping": "124ms",
-   "link": "tg://proxy?server=pinelake.paperteapot.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e656c616b652e7061706572746561706f742e636f6d",
+   "ping": "138ms",
+   "link": "tg://proxy?server=mist.ostrelcraft.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a16d6973742e6f737472656c63726166742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "波兰高速2",
    "flag": "🇵🇱",
    "country": "PL",
-   "server": "mist.ostrelcraft.com",
+   "server": "opal.velvetwindow.cc",
    "port": 443,
-   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a16d6973742e6f737472656c63726166742e636f6d",
+   "secret": "eed09fb30e9ba945e3eb272875413c8c946f70616c2e76656c76657477696e646f772e6363",
    "status": "online",
-   "ping": "146ms",
-   "link": "tg://proxy?server=mist.ostrelcraft.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a16d6973742e6f737472656c63726166742e636f6d",
+   "ping": "132ms",
+   "link": "tg://proxy?server=opal.velvetwindow.cc&port=443&secret=eed09fb30e9ba945e3eb272875413c8c946f70616c2e76656c76657477696e646f772e6363",
    "verified": "faketls-inner-record"
   },
   {
-   "location": "美国高速1",
-   "flag": "🇺🇸",
-   "country": "US",
-   "server": "canyon.paperteapot.com",
+   "location": "波兰高速3",
+   "flag": "🇵🇱",
+   "country": "PL",
+   "server": "pineridge.paperteapot.com",
    "port": 443,
-   "secret": "eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
+   "secret": "eee8fbd90e305d245c751fd708c9c21c5b70696e6572696467652e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "114ms",
-   "link": "tg://proxy?server=canyon.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
+   "ping": "650ms",
+   "link": "tg://proxy?server=pineridge.paperteapot.com&port=443&secret=eee8fbd90e305d245c751fd708c9c21c5b70696e6572696467652e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "波兰高速4",
+   "flag": "🇵🇱",
+   "country": "PL",
+   "server": "pinemeadow.paperteapot.com",
+   "port": 443,
+   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a170696e656d6561646f772e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "638ms",
+   "link": "tg://proxy?server=pinemeadow.paperteapot.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e656d6561646f772e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
