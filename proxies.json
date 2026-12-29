@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-29T06:51:37Z",
+ "generated_at": "2026-12-29T08:05:21Z",
  "count": 5,
- "candidates": 506,
+ "candidates": 500,
  "alive": 158,
  "proxies": [
   {
@@ -12,20 +12,8 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "209ms",
+   "ping": "198ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "香港高速1",
-   "flag": "🇭🇰",
-   "country": "HK",
-   "server": "209.248.31.18",
-   "port": 443,
-   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
-   "status": "online",
-   "ping": "199ms",
-   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
@@ -36,32 +24,44 @@
    "port": 443,
    "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "134ms",
+   "ping": "156ms",
    "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "香港高速1",
+   "flag": "🇭🇰",
+   "country": "HK",
+   "server": "209.248.31.139",
+   "port": 443,
+   "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
+   "status": "online",
+   "ping": "176ms",
+   "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "波兰高速2",
    "flag": "🇵🇱",
    "country": "PL",
-   "server": "mist.ostrelcraft.com",
+   "server": "plus.telehelp.top",
    "port": 443,
-   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a16d6973742e6f737472656c63726166742e636f6d",
+   "secret": "ee8ab0b621e12d316cde00c994b7802b05706c75732e74656c6568656c702e746f70",
    "status": "online",
-   "ping": "129ms",
-   "link": "tg://proxy?server=mist.ostrelcraft.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a16d6973742e6f737472656c63726166742e636f6d",
+   "ping": "146ms",
+   "link": "tg://proxy?server=plus.telehelp.top&port=443&secret=ee8ab0b621e12d316cde00c994b7802b05706c75732e74656c6568656c702e746f70",
    "verified": "faketls-inner-record"
   },
   {
    "location": "波兰高速3",
    "flag": "🇵🇱",
    "country": "PL",
-   "server": "plus.telehelp.top",
+   "server": "mist.ostrelcraft.com",
    "port": 443,
-   "secret": "ee8ab0b621e12d316cde00c994b7802b05706c75732e74656c6568656c702e746f70",
+   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a16d6973742e6f737472656c63726166742e636f6d",
    "status": "online",
-   "ping": "654ms",
-   "link": "tg://proxy?server=plus.telehelp.top&port=443&secret=ee8ab0b621e12d316cde00c994b7802b05706c75732e74656c6568656c702e746f70",
+   "ping": "152ms",
+   "link": "tg://proxy?server=mist.ostrelcraft.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a16d6973742e6f737472656c63726166742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
