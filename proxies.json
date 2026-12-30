@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T00:49:47Z",
+ "generated_at": "2026-12-30T01:56:53Z",
  "count": 4,
- "candidates": 517,
- "alive": 178,
+ "candidates": 510,
+ "alive": 176,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "153ms",
+   "ping": "170ms",
    "link": "tg://proxy?server=canyon.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -32,12 +32,12 @@
    "location": "波兰高速1",
    "flag": "🇵🇱",
    "country": "PL",
-   "server": "oakbrook.paperteapot.com",
+   "server": "pinemeadow.paperteapot.com",
    "port": 443,
-   "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
+   "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a170696e656d6561646f772e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "166ms",
-   "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
+   "ping": "139ms",
+   "link": "tg://proxy?server=pinemeadow.paperteapot.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e656d6561646f772e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
@@ -48,7 +48,7 @@
    "port": 443,
    "secret": "ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "129ms",
+   "ping": "146ms",
    "link": "tg://proxy?server=onyx.paperteapot.com&port=443&secret=ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
