@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-30T06:52:05Z",
- "count": 4,
- "candidates": 487,
- "alive": 165,
+ "generated_at": "2026-12-30T09:45:22Z",
+ "count": 5,
+ "candidates": 483,
+ "alive": 162,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "202ms",
+   "ping": "196ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -20,11 +20,23 @@
    "location": "波兰高速1",
    "flag": "🇵🇱",
    "country": "PL",
+   "server": "alderlake.brenktech.com",
+   "port": 443,
+   "secret": "ee698308788122cbabc4d9068e526f33cb616c6465726c616b652e6272656e6b746563682e636f6d",
+   "status": "online",
+   "ping": "157ms",
+   "link": "tg://proxy?server=alderlake.brenktech.com&port=443&secret=ee698308788122cbabc4d9068e526f33cb616c6465726c616b652e6272656e6b746563682e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "波兰高速2",
+   "flag": "🇵🇱",
+   "country": "PL",
    "server": "pinelake.paperteapot.com",
    "port": 443,
    "secret": "ee8e1c710afb4e07e6d6baed0c8c2881a170696e656c616b652e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "142ms",
+   "ping": "150ms",
    "link": "tg://proxy?server=pinelake.paperteapot.com&port=443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e656c616b652e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -32,24 +44,24 @@
    "location": "美国高速1",
    "flag": "🇺🇸",
    "country": "US",
-   "server": "canyon.paperteapot.com",
+   "server": "onyx.paperteapot.com",
    "port": 443,
-   "secret": "eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
+   "secret": "ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "138ms",
-   "link": "tg://proxy?server=canyon.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
+   "ping": "150ms",
+   "link": "tg://proxy?server=onyx.paperteapot.com&port=443&secret=ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "美国高速2",
    "flag": "🇺🇸",
    "country": "US",
-   "server": "onyx.paperteapot.com",
+   "server": "canyon.paperteapot.com",
    "port": 443,
-   "secret": "ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
+   "secret": "eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "147ms",
-   "link": "tg://proxy?server=onyx.paperteapot.com&port=443&secret=ee5f530c249f9033b788dfb76b2cdb19f66f6e79782e7061706572746561706f742e636f6d",
+   "ping": "162ms",
+   "link": "tg://proxy?server=canyon.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463616e796f6e2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
