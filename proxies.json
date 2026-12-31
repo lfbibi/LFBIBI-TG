@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T14:50:34Z",
- "count": 2,
- "candidates": 533,
- "alive": 194,
+ "generated_at": "2026-12-31T15:43:13Z",
+ "count": 1,
+ "candidates": 480,
+ "alive": 183,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,20 +12,8 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "194ms",
+   "ping": "222ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "印尼高速1",
-   "flag": "🇮🇩",
-   "country": "ID",
-   "server": "heron.paperteapot.com",
-   "port": 443,
-   "secret": "eed09fb30e9ba945e3eb272875413c8c946865726f6e2e7061706572746561706f742e636f6d",
-   "status": "online",
-   "ping": "168ms",
-   "link": "tg://proxy?server=heron.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c946865726f6e2e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
  ]
