@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T15:43:13Z",
- "count": 1,
- "candidates": 480,
- "alive": 183,
+ "generated_at": "2026-12-31T16:46:45Z",
+ "count": 3,
+ "candidates": 450,
+ "alive": 152,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,8 +12,32 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "222ms",
+   "ping": "166ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "印尼高速1",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "birch.velvetwindow.cc",
+   "port": 443,
+   "secret": "eed09fb30e9ba945e3eb272875413c8c9462697263682e76656c76657477696e646f772e6363",
+   "status": "online",
+   "ping": "193ms",
+   "link": "tg://proxy?server=birch.velvetwindow.cc&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9462697263682e76656c76657477696e646f772e6363",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "印尼高速2",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "grovewillow.velvetwindow.cc",
+   "port": 443,
+   "secret": "eed09fb30e9ba945e3eb272875413c8c9467726f766577696c6c6f772e76656c76657477696e646f772e6363",
+   "status": "online",
+   "ping": "202ms",
+   "link": "tg://proxy?server=grovewillow.velvetwindow.cc&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9467726f766577696c6c6f772e76656c76657477696e646f772e6363",
    "verified": "faketls-inner-record"
   }
  ]
