@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T19:40:05Z",
+ "generated_at": "2026-12-31T20:34:17Z",
  "count": 5,
- "candidates": 446,
- "alive": 151,
+ "candidates": 498,
+ "alive": 184,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,20 +12,32 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "163ms",
+   "ping": "172ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "香港高速1",
+   "flag": "🇭🇰",
+   "country": "HK",
+   "server": "209.248.31.139",
+   "port": 443,
+   "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
+   "status": "online",
+   "ping": "148ms",
+   "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
    "location": "印尼高速1",
    "flag": "🇮🇩",
    "country": "ID",
-   "server": "ruby.paperteapot.com",
+   "server": "crest.paperteapot.com",
    "port": 443,
-   "secret": "eed09fb30e9ba945e3eb272875413c8c94727562792e7061706572746561706f742e636f6d",
+   "secret": "eed09fb30e9ba945e3eb272875413c8c9463726573742e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "176ms",
-   "link": "tg://proxy?server=ruby.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c94727562792e7061706572746561706f742e636f6d",
+   "ping": "174ms",
+   "link": "tg://proxy?server=crest.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463726573742e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
@@ -36,24 +48,12 @@
    "port": 443,
    "secret": "eed09fb30e9ba945e3eb272875413c8c9462697263682e76656c76657477696e646f772e6363",
    "status": "online",
-   "ping": "185ms",
+   "ping": "196ms",
    "link": "tg://proxy?server=birch.velvetwindow.cc&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9462697263682e76656c76657477696e646f772e6363",
    "verified": "faketls-inner-record"
   },
   {
    "location": "印尼高速3",
-   "flag": "🇮🇩",
-   "country": "ID",
-   "server": "crest.paperteapot.com",
-   "port": 443,
-   "secret": "eed09fb30e9ba945e3eb272875413c8c9463726573742e7061706572746561706f742e636f6d",
-   "status": "online",
-   "ping": "186ms",
-   "link": "tg://proxy?server=crest.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c9463726573742e7061706572746561706f742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "印尼高速4",
    "flag": "🇮🇩",
    "country": "ID",
    "server": "grovewillow.velvetwindow.cc",
