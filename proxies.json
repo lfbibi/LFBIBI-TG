@@ -1,69 +1,9 @@
 {
- "generated_at": "2026-12-31T09:47:33Z",
- "count": 6,
- "candidates": 555,
- "alive": 222,
+ "generated_at": "2026-12-31T10:46:38Z",
+ "count": 4,
+ "candidates": 566,
+ "alive": 215,
  "proxies": [
-  {
-   "location": "波兰高速1",
-   "flag": "🇵🇱",
-   "country": "PL",
-   "server": "2.27.115.24",
-   "port": 443,
-   "secret": "ee1d36cba6cc6ae2eb779806189b95efb864726976652e676f6f676c652e636f6d",
-   "status": "online",
-   "ping": "141ms",
-   "link": "tg://proxy?server=2.27.115.24&port=443&secret=ee1d36cba6cc6ae2eb779806189b95efb864726976652e676f6f676c652e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "波兰高速2",
-   "flag": "🇵🇱",
-   "country": "PL",
-   "server": "ultima.telehelp.top",
-   "port": 443,
-   "secret": "eedffa323b22e7ab155f9806c3c9629f8c756c74696d612e74656c6568656c702e746f70",
-   "status": "online",
-   "ping": "168ms",
-   "link": "tg://proxy?server=ultima.telehelp.top&port=443&secret=eedffa323b22e7ab155f9806c3c9629f8c756c74696d612e74656c6568656c702e746f70",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "波兰高速3",
-   "flag": "🇵🇱",
-   "country": "PL",
-   "server": "cdn.telehelp.top",
-   "port": 443,
-   "secret": "ee4f3308bc6f67badccc790bf30f15f3de63646e2e74656c6568656c702e746f70",
-   "status": "online",
-   "ping": "171ms",
-   "link": "tg://proxy?server=cdn.telehelp.top&port=443&secret=ee4f3308bc6f67badccc790bf30f15f3de63646e2e74656c6568656c702e746f70",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "印尼高速1",
-   "flag": "🇮🇩",
-   "country": "ID",
-   "server": "120.181.254.173",
-   "port": 443,
-   "secret": "ee0d26252934bc51c462b3ff58e0fe53ce72697665722e6f737472656c63726166742e636f6d",
-   "status": "online",
-   "ping": "152ms",
-   "link": "tg://proxy?server=120.181.254.173&port=443&secret=ee0d26252934bc51c462b3ff58e0fe53ce72697665722e6f737472656c63726166742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "印尼高速2",
-   "flag": "🇮🇩",
-   "country": "ID",
-   "server": "oakbrook.paperteapot.com",
-   "port": 443,
-   "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
-   "status": "online",
-   "ping": "208ms",
-   "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
-   "verified": "faketls-inner-record"
-  },
   {
    "location": "新加坡高速1",
    "flag": "🇸🇬",
@@ -72,8 +12,44 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "179ms",
+   "ping": "226ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "印尼高速1",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "oakbrook.paperteapot.com",
+   "port": 443,
+   "secret": "ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
+   "status": "online",
+   "ping": "136ms",
+   "link": "tg://proxy?server=oakbrook.paperteapot.com&port=443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b62726f6f6b2e7061706572746561706f742e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "波兰高速1",
+   "flag": "🇵🇱",
+   "country": "PL",
+   "server": "2.27.115.24",
+   "port": 443,
+   "secret": "ee1d36cba6cc6ae2eb779806189b95efb864726976652e676f6f676c652e636f6d",
+   "status": "online",
+   "ping": "84ms",
+   "link": "tg://proxy?server=2.27.115.24&port=443&secret=ee1d36cba6cc6ae2eb779806189b95efb864726976652e676f6f676c652e636f6d",
+   "verified": "faketls-inner-record"
+  },
+  {
+   "location": "印尼高速2",
+   "flag": "🇮🇩",
+   "country": "ID",
+   "server": "120.181.254.105",
+   "port": 443,
+   "secret": "eeaea1703ab2d2304ca539b8dfaa7f8e60736b792e73696c6b67616c6178792e636c69636b",
+   "status": "online",
+   "ping": "99ms",
+   "link": "tg://proxy?server=120.181.254.105&port=443&secret=eeaea1703ab2d2304ca539b8dfaa7f8e60736b792e73696c6b67616c6178792e636c69636b",
    "verified": "faketls-inner-record"
   }
  ]
