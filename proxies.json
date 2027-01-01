@@ -1,7 +1,7 @@
 {
- "generated_at": "2027-01-01T09:20:14Z",
- "count": 5,
- "candidates": 496,
+ "generated_at": "2027-01-01T10:20:17Z",
+ "count": 3,
+ "candidates": 504,
  "alive": 191,
  "proxies": [
   {
@@ -12,32 +12,8 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "176ms",
+   "ping": "224ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "香港高速1",
-   "flag": "🇭🇰",
-   "country": "HK",
-   "server": "209.248.31.18",
-   "port": 443,
-   "secret": "ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
-   "status": "online",
-   "ping": "163ms",
-   "link": "tg://proxy?server=209.248.31.18&port=443&secret=ee1744201f12b3398698ac6345e065d21f7777772e6d6963726f736f66742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "香港高速2",
-   "flag": "🇭🇰",
-   "country": "HK",
-   "server": "209.248.31.139",
-   "port": 443,
-   "secret": "ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
-   "status": "online",
-   "ping": "165ms",
-   "link": "tg://proxy?server=209.248.31.139&port=443&secret=ee7e9582d4451bdfb04259dbf6ae12a7a57777772e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
   {
@@ -48,7 +24,7 @@
    "port": 443,
    "secret": "eed09fb30e9ba945e3eb272875413c8c94727562792e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "197ms",
+   "ping": "120ms",
    "link": "tg://proxy?server=ruby.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c94727562792e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -60,7 +36,7 @@
    "port": 443,
    "secret": "eed09fb30e9ba945e3eb272875413c8c946d6172626c652e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "214ms",
+   "ping": "122ms",
    "link": "tg://proxy?server=marble.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c946d6172626c652e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
