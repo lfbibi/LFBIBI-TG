@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-01T18:37:11Z",
+ "generated_at": "2027-01-01T19:26:28Z",
  "count": 2,
- "candidates": 490,
- "alive": 168,
+ "candidates": 506,
+ "alive": 186,
  "proxies": [
   {
    "location": "新加坡高速1",
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "196ms",
+   "ping": "208ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -24,7 +24,7 @@
    "port": 443,
    "secret": "eed09fb30e9ba945e3eb272875413c8c946d6172626c652e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "206ms",
+   "ping": "162ms",
    "link": "tg://proxy?server=marble.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c946d6172626c652e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
