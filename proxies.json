@@ -1,7 +1,7 @@
 {
- "generated_at": "2027-01-01T16:16:41Z",
- "count": 3,
- "candidates": 506,
+ "generated_at": "2027-01-01T17:13:01Z",
+ "count": 2,
+ "candidates": 497,
  "alive": 181,
  "proxies": [
   {
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "171ms",
+   "ping": "184ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   },
@@ -20,23 +20,11 @@
    "location": "印尼高速1",
    "flag": "🇮🇩",
    "country": "ID",
-   "server": "ruby.paperteapot.com",
-   "port": 443,
-   "secret": "eed09fb30e9ba945e3eb272875413c8c94727562792e7061706572746561706f742e636f6d",
-   "status": "online",
-   "ping": "178ms",
-   "link": "tg://proxy?server=ruby.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c94727562792e7061706572746561706f742e636f6d",
-   "verified": "faketls-inner-record"
-  },
-  {
-   "location": "印尼高速2",
-   "flag": "🇮🇩",
-   "country": "ID",
    "server": "marble.paperteapot.com",
    "port": 443,
    "secret": "eed09fb30e9ba945e3eb272875413c8c946d6172626c652e7061706572746561706f742e636f6d",
    "status": "online",
-   "ping": "210ms",
+   "ping": "204ms",
    "link": "tg://proxy?server=marble.paperteapot.com&port=443&secret=eed09fb30e9ba945e3eb272875413c8c946d6172626c652e7061706572746561706f742e636f6d",
    "verified": "faketls-inner-record"
   }
