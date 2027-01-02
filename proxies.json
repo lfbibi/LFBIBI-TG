@@ -1,7 +1,20 @@
 {
- "generated_at": "2027-01-02T08:21:23Z",
- "count": 0,
- "candidates": 489,
- "alive": 182,
- "proxies": []
+ "generated_at": "2027-01-02T09:13:21Z",
+ "count": 1,
+ "candidates": 476,
+ "alive": 179,
+ "proxies": [
+  {
+   "location": "新加坡高速1",
+   "flag": "🇸🇬",
+   "country": "SG",
+   "server": "52.220.200.88",
+   "port": 9530,
+   "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
+   "status": "online",
+   "ping": "210ms",
+   "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
+   "verified": "faketls-inner-record"
+  }
+ ]
 }
