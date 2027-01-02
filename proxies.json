@@ -1,7 +1,7 @@
 {
- "generated_at": "2027-01-02T12:02:27Z",
+ "generated_at": "2027-01-02T12:35:29Z",
  "count": 1,
- "candidates": 474,
+ "candidates": 459,
  "alive": 173,
  "proxies": [
   {
@@ -12,7 +12,7 @@
    "port": 9530,
    "secret": "ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "status": "online",
-   "ping": "205ms",
+   "ping": "200ms",
    "link": "tg://proxy?server=52.220.200.88&port=9530&secret=ee990dc68eee0ecb0f4771cf1425fba665617a7572652e6d6963726f736f66742e636f6d",
    "verified": "faketls-inner-record"
   }
